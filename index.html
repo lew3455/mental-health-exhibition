@@ -3407,562 +3407,736 @@
         <!-- 6-Clip TV Home Menu (3x2 grid) -->
         <div id="tv-menu-overlay" role="menu" aria-label="เลือกคลิปหัวข้อ"></div>
 
-        <div id="ktv-screen-stage">
-          <!-- CLIP 01: ๑.๔ โรคมะเร็งและเนื้องอกทุกชนิด / ความหมาย -->
+                <div id="ktv-screen-stage">
+          <!-- SHARED SVG DEFS (rich documentary glow & subtle medical grid) -->
+          <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+            <defs>
+              <pattern id="doc-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+              </pattern>
+              <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="8" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="subtle-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
+              </filter>
+            </defs>
+          </svg>
+
+          <!-- CLIP 01: โรคมะเร็งและความหมาย -->
           <div class="ktv-scene is-active" data-scene="c1_intro">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
               <defs>
-                <linearGradient id="g-c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1512"/><stop offset="55%" stop-color="#2e1918"/><stop offset="100%" stop-color="#162126"/></linearGradient>
-                <radialGradient id="rg-warm" cx="62%" cy="46%" r="48%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+                <radialGradient id="bg-c1i" cx="64%" cy="44%" r="65%"><stop offset="0%" stop-color="#4c1125"/><stop offset="52%" stop-color="#1e1116"/><stop offset="100%" stop-color="#0c1218"/></radialGradient>
+                <radialGradient id="cell-glow-1" cx="38%" cy="34%" r="68%"><stop offset="0%" stop-color="#fda4af"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>
+                <radialGradient id="cell-glow-2" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#99f6e4"/><stop offset="42%" stop-color="#0d9488"/><stop offset="100%" stop-color="#042f2e"/></radialGradient>
               </defs>
-              <rect width="960" height="540" fill="url(#g-c1)"/>
-              <rect width="960" height="540" fill="url(#rg-warm)"/>
-              <!-- Animated dividing cellular halo -->
-              <g class="sv-spin" opacity="0.22">
-                <circle cx="590" cy="250" r="175" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="10 10"/>
-                <circle cx="590" cy="250" r="128" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <rect width="960" height="540" fill="url(#bg-c1i)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <circle cx="640" cy="242" r="220" fill="#e11d48" opacity="0.10"/>
+              <g class="sv-spin" style="transform-origin:640px 242px" opacity="0.32">
+                <circle cx="640" cy="242" r="176" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="10 12"/>
+                <circle cx="640" cy="242" r="134" fill="none" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="5 9"/>
               </g>
-              <g class="sv-pulse">
-                <circle cx="590" cy="250" r="76" fill="#9f1239" opacity="0.34"/>
-                <circle cx="590" cy="250" r="52" fill="#be123c" opacity="0.58" stroke="#fda4af" stroke-width="2"/>
-                <circle cx="578" cy="240" r="14" fill="#ffe4e6" opacity="0.65"/>
+              <g class="sv-pulse" style="transform-origin:640px 242px" filter="url(#subtle-shadow)">
+                <path d="M640 132 C688 124 726 154 736 196 C756 236 742 284 712 318 C674 352 612 356 572 326 C536 298 524 242 544 196 C562 154 596 138 640 132 Z" fill="url(#cell-glow-1)" stroke="#fda4af" stroke-width="2.5" stroke-opacity="0.8"/>
+                <ellipse cx="628" cy="236" rx="42" ry="34" fill="#881337" opacity="0.88" stroke="#fecdd3" stroke-width="2"/>
+                <circle cx="614" cy="222" r="9" fill="#ffe4e6" opacity="0.55"/>
+                <circle cx="646" cy="248" r="12" fill="#fb7185" opacity="0.45"/>
               </g>
-              <circle class="sv-float" cx="508" cy="200" r="24" fill="#fb7185" opacity="0.48" style="animation-delay:0.4s"/>
-              <circle class="sv-float" cx="668" cy="296" r="20" fill="#f59e0b" opacity="0.48" style="animation-delay:1.1s"/>
-              <circle class="sv-float" cx="654" cy="182" r="14" fill="#2dd4bf" opacity="0.55" style="animation-delay:0.7s"/>
-              <circle class="sv-float" cx="520" cy="312" r="16" fill="#fda4af" opacity="0.42" style="animation-delay:1.6s"/>
-              <!-- Clean editorial title block left -->
-              <text class="sv-tag" x="68" y="218" fill="#fbbf24" font-size="22" letter-spacing="1">สุขศึกษา · ๑.๔</text>
-              <text class="sv-tag" x="68" y="280" fill="#fffaf0" font-size="56">โรคมะเร็ง</text>
-              <text class="sv-tag" x="68" y="336" fill="#fde68a" font-size="38">และเนื้องอกทุกชนิด</text>
+              <g class="sv-float">
+                <circle cx="520" cy="148" r="24" fill="url(#cell-glow-2)" opacity="0.9"/>
+                <circle cx="513" cy="141" r="6" fill="#fff" opacity="0.38"/>
+              </g>
+              <g class="sv-drift">
+                <circle cx="776" cy="176" r="16" fill="#f59e0b" opacity="0.82"/>
+                <circle cx="770" cy="340" r="22" fill="#fb7185" opacity="0.65"/>
+                <circle cx="528" cy="336" r="13" fill="#2dd4bf" opacity="0.72"/>
+              </g>
+              <rect x="66" y="138" width="5" height="176" rx="2.5" fill="#fbbf24"/>
+              <text x="90" y="172" fill="#fcd34d" font-family="Anuphan,sans-serif" font-size="22" font-weight="600" letter-spacing="1.5">สุขศึกษา · การสร้างเสริมสุขภาพ</text>
+              <text x="90" y="236" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="56" font-weight="700">โรคมะเร็ง</text>
+              <text x="90" y="294" fill="#fda4af" font-family="Anuphan,sans-serif" font-size="40" font-weight="700">และเนื้องอกทุกชนิด</text>
+              <text x="90" y="340" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="21">ความหมาย · อาการ · สาเหตุ · วิธีป้องกัน</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#f59e0b"><span class="cine-caption-dot"></span>๑.๔ โรคมะเร็งและเนื้องอกทุกชนิด</div>
+            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>โรคมะเร็งและเนื้องอกทุกชนิด</div>
           </div>
 
           <div class="ktv-scene" data-scene="c1_dna">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#122126"/>
-              <radialGradient id="rg-dna" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#0f766e" stop-opacity="0.34"/><stop offset="100%" stop-color="#122126" stop-opacity="0"/></radialGradient>
-              <rect width="960" height="540" fill="url(#rg-dna)"/>
+              <defs>
+                <linearGradient id="bg-dna" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#071923"/><stop offset="50%" stop-color="#0e2433"/><stop offset="100%" stop-color="#1d1122"/></linearGradient>
+                <linearGradient id="helix-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient>
+                <linearGradient id="helix-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fbbf24"/><stop offset="50%" stop-color="#fb7185"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+              </defs>
+              <rect width="960" height="540" fill="url(#bg-dna)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="96" text-anchor="middle" fill="#f8fafc" font-family="Anuphan,sans-serif" font-size="34" font-weight="700">ความผิดปกติที่ DNA และสารพันธุกรรม</text>
+              <text x="480" y="130" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="20">จุดเริ่มต้นของเซลล์มะเร็งภายในร่างกาย</text>
+              <!-- DNA rungs -->
+              <g stroke="#64748b" stroke-width="3" opacity="0.72">
+                <line x1="150" y1="210" x2="150" y2="310"/>
+                <line x1="215" y1="230" x2="215" y2="290"/>
+                <line x1="345" y1="230" x2="345" y2="290"/>
+                <line x1="410" y1="204" x2="410" y2="316"/>
+                <line x1="550" y1="204" x2="550" y2="316"/>
+                <line x1="615" y1="230" x2="615" y2="290"/>
+                <line x1="745" y1="230" x2="745" y2="290"/>
+                <line x1="810" y1="210" x2="810" y2="310"/>
+              </g>
+              <!-- Mutant rung glow -->
+              <g class="sv-pulse" style="transform-origin:480px 260px">
+                <circle cx="480" cy="260" r="64" fill="#e11d48" opacity="0.22"/>
+                <circle cx="480" cy="260" r="44" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 6"/>
+                <line x1="480" y1="196" x2="480" y2="324" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="480" cy="196" r="7" fill="#fda4af"/>
+                <circle cx="480" cy="324" r="7" fill="#fda4af"/>
+              </g>
+              <!-- Double Helix -->
               <g class="sv-wave">
-                <path d="M-80 270 Q 40 150, 160 270 T 400 270 T 640 270 T 880 270 T 1120 270" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"/>
-                <path d="M-80 270 Q 40 390, 160 270 T 400 270 T 640 270 T 880 270 T 1120 270" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
-                <line x1="40" y1="210" x2="40" y2="330" stroke="#99f6e4" stroke-width="3" opacity="0.6"/>
-                <line x1="280" y1="210" x2="280" y2="330" stroke="#99f6e4" stroke-width="3" opacity="0.6"/>
-                <line x1="520" y1="210" x2="520" y2="330" stroke="#fb7185" stroke-width="6"/>
-                <line x1="760" y1="210" x2="760" y2="330" stroke="#99f6e4" stroke-width="3" opacity="0.6"/>
-                <line x1="1000" y1="210" x2="1000" y2="330" stroke="#99f6e4" stroke-width="3" opacity="0.6"/>
+                <path d="M80 260 Q 180 155, 280 260 T 480 260 T 680 260 T 880 260" fill="none" stroke="url(#helix-a)" stroke-width="9" stroke-linecap="round"/>
+                <path d="M80 260 Q 180 365, 280 260 T 480 260 T 680 260 T 880 260" fill="none" stroke="url(#helix-b)" stroke-width="9" stroke-linecap="round"/>
               </g>
-              <g class="sv-pulse-fast">
-                <circle cx="480" cy="270" r="56" fill="#e11d48" opacity="0.22"/>
-                <circle cx="480" cy="270" r="32" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 5"/>
-              </g>
-              <text class="sv-tag" x="480" y="110" text-anchor="middle" fill="#fde68a" font-size="30">ความผิดปกติที่ DNA / สารพันธุกรรม</text>
+              <rect x="366" y="346" width="228" height="44" rx="22" fill="#4c0519" stroke="#fb7185" stroke-width="2"/>
+              <text x="480" y="375" text-anchor="middle" fill="#fecdd3" font-family="Anuphan,sans-serif" font-size="20" font-weight="700">ตำแหน่งยีนกลายพันธุ์</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#2dd4bf"><span class="cine-caption-dot"></span>DNA และสารพันธุกรรมผิดปกติ</div>
+            <div class="cine-caption" style="--cap-dot:#2dd4bf"><span class="cine-caption-dot"></span>DNA และสารพันธุกรรม</div>
           </div>
 
           <div class="ktv-scene" data-scene="c1_divide">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1e1514"/>
-              <!-- Left: normal cell -->
-              <g transform="translate(215,270)">
-                <circle r="72" fill="#0f766e" opacity="0.28" stroke="#5eead4" stroke-width="3"/>
-                <circle r="24" fill="#99f6e4" opacity="0.78"/>
-                <text class="sv-tag" y="112" text-anchor="middle" fill="#99f6e4" font-size="24">เซลล์ปกติ</text>
+              <defs>
+                <linearGradient id="bg-div" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#111827"/><stop offset="100%" stop-color="#2c101b"/></linearGradient>
+                <radialGradient id="cg-ok" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0f766e"/></radialGradient>
+                <radialGradient id="cg-mid" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
+                <radialGradient id="cg-bad" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fda4af"/><stop offset="100%" stop-color="#9f1239"/></radialGradient>
+              </defs>
+              <rect width="960" height="540" fill="url(#bg-div)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">การแบ่งตัวเร็วผิดปกติ จนเกิดก้อนเนื้อ</text>
+              <!-- Cards -->
+              <rect x="78" y="138" width="212" height="248" rx="18" fill="#0f2926" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="2"/>
+              <circle cx="184" cy="236" r="38" fill="url(#cg-ok)" filter="url(#subtle-shadow)"/>
+              <circle cx="184" cy="236" r="14" fill="#042f2e" opacity="0.65"/>
+              <text x="184" y="330" text-anchor="middle" fill="#99f6e4" font-family="Anuphan,sans-serif" font-size="22" font-weight="700">1. เซลล์ปกติ</text>
+              <text x="184" y="358" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">โตและแบ่งตัวเป็นระเบียบ</text>
+
+              <path d="M306 254 L344 254 M332 240 L348 254 L332 268" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="364" y="138" width="232" height="248" rx="18" fill="#2c1b0e" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2"/>
+              <g class="sv-pulse" style="transform-origin:480px 236px">
+                <circle cx="452" cy="222" r="24" fill="url(#cg-mid)"/>
+                <circle cx="506" cy="218" r="21" fill="url(#cg-mid)"/>
+                <circle cx="468" cy="264" r="22" fill="url(#cg-mid)"/>
+                <circle cx="510" cy="262" r="19" fill="url(#cg-mid)"/>
               </g>
-              <!-- Arrow -->
-              <path d="M320 270 L404 270 M384 252 L408 270 L384 288" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Right: rapidly dividing irregular tumor mass -->
-              <g transform="translate(650,262)">
-                <circle class="sv-pulse-fast" cx="0" cy="0" r="118" fill="#881337" opacity="0.22"/>
-                <circle class="sv-pulse" cx="-46" cy="-26" r="46" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
-                <circle class="sv-pulse-fast" cx="38" cy="-34" r="42" fill="#9f1239" stroke="#fda4af" stroke-width="2"/>
-                <circle class="sv-pulse" cx="-22" cy="44" r="44" fill="#e11d48" stroke="#fda4af" stroke-width="2"/>
-                <circle class="sv-pulse-fast" cx="56" cy="36" r="38" fill="#881337" stroke="#fbbf24" stroke-width="2"/>
-                <circle cx="8" cy="2" r="30" fill="#4c0519" opacity="0.88"/>
-                <text class="sv-sub" x="8" y="8" text-anchor="middle" fill="#fda4af" font-size="14">ขาดเลือด</text>
-                <text class="sv-tag" y="124" text-anchor="middle" fill="#fda4af" font-size="24">แบ่งตัวรวดเร็ว · ก้อนเนื้อผิดปกติ</text>
+              <text x="480" y="330" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="22" font-weight="700">2. แบ่งตัวเร็ว</text>
+              <text x="480" y="358" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">ควบคุมไม่ได้ เพิ่มจำนวนมาก</text>
+
+              <path d="M612 254 L650 254 M638 240 L654 254 L638 268" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="670" y="138" width="212" height="248" rx="18" fill="#2e101c" stroke="#fb7185" stroke-opacity="0.7" stroke-width="2"/>
+              <g class="sv-pulse-fast" style="transform-origin:776px 236px">
+                <path d="M776 176 C806 168 830 192 832 222 C844 252 824 282 794 290 C760 302 728 284 720 252 C712 218 730 184 776 176 Z" fill="url(#cg-bad)" stroke="#fda4af" stroke-width="2"/>
+                <circle cx="776" cy="236" r="22" fill="#18080e" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
               </g>
+              <text x="776" y="330" text-anchor="middle" fill="#fda4af" font-family="Anuphan,sans-serif" font-size="22" font-weight="700">3. ขาดเลือดเลี้ยง</text>
+              <text x="776" y="358" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">เซลล์กลางก้อนเนื้อตาย</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>การแบ่งตัวผิดปกติ → ก้อนเนื้อ</div>
+            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>การแบ่งตัวผิดปกติ</div>
           </div>
 
           <div class="ktv-scene" data-scene="c1_common">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1b1820"/>
+              <defs><linearGradient id="bg-com" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1f1021"/><stop offset="50%" stop-color="#141827"/><stop offset="100%" stop-color="#0b1f2e"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-com)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">มะเร็งที่พบบ่อยในคนไทย</text>
               <!-- Female Card -->
-              <rect x="86" y="102" width="368" height="330" rx="22" fill="#4a1d32" opacity="0.72" stroke="#f9a8d4" stroke-width="2"/>
-              <circle cx="270" cy="176" r="36" fill="#f472b6" opacity="0.28" stroke="#fbcfe8" stroke-width="2.5"/>
-              <text class="sv-tag" x="270" y="186" text-anchor="middle" fill="#fce7f3" font-size="30">♀</text>
-              <text class="sv-tag" x="270" y="252" text-anchor="middle" fill="#fbcfe8" font-size="28">เพศหญิง</text>
-              <rect x="136" y="278" width="268" height="48" rx="12" fill="#1e1118" opacity="0.72"/>
-              <text class="sv-tag" x="270" y="310" text-anchor="middle" fill="#fff1f2" font-size="24">มะเร็งปากมดลูก</text>
-              <rect x="136" y="340" width="268" height="48" rx="12" fill="#1e1118" opacity="0.72"/>
-              <text class="sv-tag" x="270" y="372" text-anchor="middle" fill="#fff1f2" font-size="24">มะเร็งเต้านม</text>
+              <rect x="86" y="130" width="368" height="256" rx="22" fill="#2c1222" stroke="#f472b6" stroke-width="2.5"/>
+              <circle cx="154" cy="186" r="28" fill="#831843" stroke="#f472b6" stroke-width="2"/>
+              <circle cx="154" cy="179" r="9" fill="none" stroke="#fbcfe8" stroke-width="3.5"/>
+              <path d="M154 188 L154 202 M147 196 L161 196" stroke="#fbcfe8" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="200" y="195" fill="#fbcfe8" font-family="Anuphan,sans-serif" font-size="30" font-weight="700">เพศหญิง</text>
+              <rect x="116" y="238" width="308" height="52" rx="12" fill="#4a1632"/>
+              <circle cx="144" cy="264" r="7" fill="#f472b6"/>
+              <text x="164" y="272" fill="#fff1f2" font-family="Anuphan,sans-serif" font-size="24" font-weight="600">มะเร็งปากมดลูก</text>
+              <rect x="116" y="306" width="308" height="52" rx="12" fill="#4a1632"/>
+              <circle cx="144" cy="332" r="7" fill="#fb7185"/>
+              <text x="164" y="340" fill="#fff1f2" font-family="Anuphan,sans-serif" font-size="24" font-weight="600">มะเร็งเต้านม</text>
               <!-- Male Card -->
-              <rect x="506" y="102" width="368" height="330" rx="22" fill="#14323b" opacity="0.76" stroke="#7dd3fc" stroke-width="2"/>
-              <circle cx="690" cy="176" r="36" fill="#38bdf8" opacity="0.28" stroke="#bae6fd" stroke-width="2.5"/>
-              <text class="sv-tag" x="690" y="186" text-anchor="middle" fill="#e0f2fe" font-size="30">♂</text>
-              <text class="sv-tag" x="690" y="252" text-anchor="middle" fill="#bae6fd" font-size="28">เพศชาย</text>
-              <rect x="556" y="278" width="268" height="48" rx="12" fill="#0d1e24" opacity="0.72"/>
-              <text class="sv-tag" x="690" y="310" text-anchor="middle" fill="#f0f9ff" font-size="24">มะเร็งตับ</text>
-              <rect x="556" y="340" width="268" height="48" rx="12" fill="#0d1e24" opacity="0.72"/>
-              <text class="sv-tag" x="690" y="372" text-anchor="middle" fill="#f0f9ff" font-size="24">มะเร็งปอด</text>
+              <rect x="506" y="130" width="368" height="256" rx="22" fill="#0d2233" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="574" cy="186" r="28" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="569" cy="191" r="9" fill="none" stroke="#bae6fd" stroke-width="3.5"/>
+              <path d="M576 184 L586 174 M578 174 L586 174 L586 182" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="620" y="195" fill="#bae6fd" font-family="Anuphan,sans-serif" font-size="30" font-weight="700">เพศชาย</text>
+              <rect x="536" y="238" width="308" height="52" rx="12" fill="#12344d"/>
+              <circle cx="564" cy="264" r="7" fill="#38bdf8"/>
+              <text x="584" y="272" fill="#f0f9ff" font-family="Anuphan,sans-serif" font-size="24" font-weight="600">มะเร็งตับ</text>
+              <rect x="536" y="306" width="308" height="52" rx="12" fill="#12344d"/>
+              <circle cx="564" cy="332" r="7" fill="#2dd4bf"/>
+              <text x="584" y="340" fill="#f0f9ff" font-family="Anuphan,sans-serif" font-size="24" font-weight="600">มะเร็งปอด</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#f472b6"><span class="cine-caption-dot"></span>มะเร็งที่พบบ่อยในคนไทย</div>
+            <div class="cine-caption" style="--cap-dot:#f472b6"><span class="cine-caption-dot"></span>มะเร็งที่พบบ่อยในไทย</div>
           </div>
 
-          <!-- CLIP 02: + อาการ (สัญญาณอันตราย ๘ ประการ) -->
+          <!-- CLIP 02: อาการและสัญญาณอันตราย 8 ประการ -->
           <div class="ktv-scene" data-scene="c2_early">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#152126"/>
-              <g class="sv-spin" opacity="0.35">
-                <circle cx="480" cy="260" r="160" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="14 10"/>
-                <circle cx="480" cy="260" r="105" fill="none" stroke="#5eead4" stroke-width="1" stroke-dasharray="4 8"/>
+              <defs><linearGradient id="bg-c2e" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1f22"/><stop offset="100%" stop-color="#172030"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-c2e)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <g class="sv-pulse" style="transform-origin:480px 218px">
+                <circle cx="480" cy="218" r="118" fill="#2dd4bf" opacity="0.08"/>
+                <circle cx="480" cy="218" r="88" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="10 8" opacity="0.55"/>
               </g>
-              <circle class="sv-pulse" cx="468" cy="248" r="9" fill="#fbbf24"/>
-              <circle class="sv-pulse" cx="496" cy="268" r="7" fill="#fb7185" style="animation-delay:0.8s"/>
-              <text class="sv-tag" x="480" y="352" text-anchor="middle" fill="#fffaf0" font-size="30">ระยะแรก : เซลล์มะเร็งยังน้อย</text>
-              <text class="sv-sub" x="480" y="392" text-anchor="middle" fill="#99f6e4" font-size="22">มักไม่แสดงอาการใด ๆ เลย</text>
+              <circle cx="480" cy="218" r="56" fill="#0f2f31" stroke="#5eead4" stroke-width="3"/>
+              <circle cx="472" cy="208" r="6" fill="#fb7185"/>
+              <circle cx="496" cy="222" r="5" fill="#fb7185"/>
+              <circle cx="478" cy="238" r="4" fill="#fda4af"/>
+              <text x="480" y="344" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="38" font-weight="700">ระยะแรกมักไม่มีอาการ</text>
+              <text x="480" y="382" text-anchor="middle" fill="#99f6e4" font-family="IBM Plex Sans Thai,sans-serif" font-size="21">เพราะเซลล์มะเร็งยังมีจำนวนน้อย จึงควรหมั่นสังเกตตัวเอง</text>
             </svg>
             <div class="cine-caption" style="--cap-dot:#2dd4bf"><span class="cine-caption-dot"></span>อาการระยะแรก</div>
           </div>
 
           <div class="ktv-scene" data-scene="c2_warn_a">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#231413"/>
-              <text class="sv-tag" x="480" y="76" text-anchor="middle" fill="#fbbf24" font-size="30">สัญญาณอันตราย 8 ประการ (ข้อ 1–4)</text>
-              <g transform="translate(80,118)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#fb923c" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fb923c" font-size="34">2.1</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">ระบบขับถ่ายเปลี่ยนไป</text>
-                <text class="sv-sub" x="28" y="132" fill="#fed7aa" font-size="18">ถ่ายเป็นสีดำ · ปัสสาวะเป็นเลือด</text>
-              </g>
-              <g transform="translate(500,118)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#fbbf24" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fbbf24" font-size="34">2.2</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">กลืนอาหารลำบาก</text>
-                <text class="sv-sub" x="28" y="132" fill="#fef3c7" font-size="18">หรือเสียดแน่นท้องเป็นเวลานาน</text>
-              </g>
-              <g transform="translate(80,308)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#fb7185" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fb7185" font-size="34">2.3</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">เสียงแหบ · ไอเรื้อรัง</text>
-                <text class="sv-sub" x="28" y="132" fill="#fecdd3" font-size="18">อาการต่อเนื่องไม่หาย</text>
-              </g>
-              <g transform="translate(500,308)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#f472b6" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#f472b6" font-size="34">2.4</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">เลือดหรือตกขาวผิดปกติ</text>
-                <text class="sv-sub" x="28" y="132" fill="#fbcfe8" font-size="18">เช่น มีกลิ่นเหม็นผิดสังเกต</text>
+              <defs><linearGradient id="bg-w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d1112"/><stop offset="100%" stop-color="#2c1614"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-w1)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="88" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="32" font-weight="700">สัญญาณอันตราย 8 ประการ (1–4)</text>
+              <g font-family="Anuphan,sans-serif">
+                <rect x="64" y="122" width="402" height="122" rx="18" fill="#321818" stroke="#fb923c" stroke-width="2.2"/>
+                <circle cx="110" cy="183" r="24" fill="#ea580c"/><text x="110" y="191" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">1</text>
+                <text x="152" y="176" fill="#fffaf0" font-size="23" font-weight="700">ขับถ่ายเปลี่ยนไป</text>
+                <text x="152" y="208" fill="#fed7aa" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ถ่ายสีดำ หรือปัสสาวะเป็นเลือด</text>
+
+                <rect x="494" y="122" width="402" height="122" rx="18" fill="#321818" stroke="#fbbf24" stroke-width="2.2"/>
+                <circle cx="540" cy="183" r="24" fill="#d97706"/><text x="540" y="191" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">2</text>
+                <text x="582" y="176" fill="#fffaf0" font-size="23" font-weight="700">กลืนอาหารลำบาก</text>
+                <text x="582" y="208" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">หรือเสียดแน่นท้องเป็นเวลานาน</text>
+
+                <rect x="64" y="266" width="402" height="122" rx="18" fill="#321818" stroke="#fb7185" stroke-width="2.2"/>
+                <circle cx="110" cy="327" r="24" fill="#e11d48"/><text x="110" y="335" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">3</text>
+                <text x="152" y="320" fill="#fffaf0" font-size="23" font-weight="700">เสียงแหบ · ไอเรื้อรัง</text>
+                <text x="152" y="352" fill="#fecdd3" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">มีอาการต่อเนื่องไม่หาย</text>
+
+                <rect x="494" y="266" width="402" height="122" rx="18" fill="#321818" stroke="#c084fc" stroke-width="2.2"/>
+                <circle cx="540" cy="327" r="24" fill="#9333ea"/><text x="540" y="335" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">4</text>
+                <text x="582" y="320" fill="#fffaf0" font-size="23" font-weight="700">เลือดหรือตกขาวผิดปกติ</text>
+                <text x="582" y="352" fill="#e9d5ff" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">เช่น มีกลิ่นเหม็นผิดสังเกต</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fb923c"><span class="cine-caption-dot"></span>สัญญาณอันตราย 2.1–2.4</div>
+            <div class="cine-caption" style="--cap-dot:#fb923c"><span class="cine-caption-dot"></span>สัญญาณอันตราย (1–4)</div>
           </div>
 
           <div class="ktv-scene" data-scene="c2_warn_b">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#231413"/>
-              <text class="sv-tag" x="480" y="76" text-anchor="middle" fill="#fbbf24" font-size="30">สัญญาณอันตราย 8 ประการ (ข้อ 5–8)</text>
-              <g transform="translate(80,118)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#fb7185" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fb7185" font-size="34">2.5</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">แผลรักษาแล้วไม่หาย</text>
-                <text class="sv-sub" x="28" y="132" fill="#fecdd3" font-size="18">เป็นแผลเรื้อรังผิดปกติ</text>
-              </g>
-              <g transform="translate(500,118)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#a78bfa" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#a78bfa" font-size="34">2.6</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">หูดหรือไฝเปลี่ยนแปลง</text>
-                <text class="sv-sub" x="28" y="132" fill="#ede9fe" font-size="18">โตขึ้น เปลี่ยนสี หรือรูปทรงเปลี่ยน</text>
-              </g>
-              <g transform="translate(80,308)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#fbbf24" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fbbf24" font-size="34">2.7</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">มีก้อนที่เต้านม / ร่างกาย</text>
-                <text class="sv-sub" x="28" y="132" fill="#fef3c7" font-size="18">คลำพบก้อนตามส่วนต่าง ๆ</text>
-              </g>
-              <g transform="translate(500,308)">
-                <rect width="380" height="162" rx="18" fill="#3a1c1b" stroke="#38bdf8" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#38bdf8" font-size="34">2.8</text>
-                <text class="sv-tag" x="28" y="98" fill="#fffaf0" font-size="23">หูอื้อ · เลือดกำเดาไหล</text>
-                <text class="sv-sub" x="28" y="132" fill="#e0f2fe" font-size="18">อาการผิดปกติบริเวณศีรษะ/โพรงจมูก</text>
+              <defs><linearGradient id="bg-w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c1118"/><stop offset="100%" stop-color="#29121e"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-w2)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="88" text-anchor="middle" fill="#fda4af" font-family="Anuphan,sans-serif" font-size="32" font-weight="700">สัญญาณอันตราย 8 ประการ (5–8)</text>
+              <g font-family="Anuphan,sans-serif">
+                <rect x="64" y="122" width="402" height="122" rx="18" fill="#311622" stroke="#f472b6" stroke-width="2.2"/>
+                <circle cx="110" cy="183" r="24" fill="#db2777"/><text x="110" y="191" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text>
+                <text x="152" y="176" fill="#fffaf0" font-size="23" font-weight="700">แผลรักษาแล้วไม่หาย</text>
+                <text x="152" y="208" fill="#fbcfe8" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">แผลเรื้อรังที่ไม่สมานตามปกติ</text>
+
+                <rect x="494" y="122" width="402" height="122" rx="18" fill="#311622" stroke="#fb923c" stroke-width="2.2"/>
+                <circle cx="540" cy="183" r="24" fill="#ea580c"/><text x="540" y="191" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">6</text>
+                <text x="582" y="176" fill="#fffaf0" font-size="23" font-weight="700">หูดหรือไฝเปลี่ยนไป</text>
+                <text x="582" y="208" fill="#fed7aa" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ขนาด สี หรือรูปร่างผิดจากเดิม</text>
+
+                <rect x="64" y="266" width="402" height="122" rx="18" fill="#311622" stroke="#fb7185" stroke-width="2.2"/>
+                <circle cx="110" cy="327" r="24" fill="#e11d48"/><text x="110" y="335" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">7</text>
+                <text x="152" y="320" fill="#fffaf0" font-size="23" font-weight="700">มีก้อนผิดปกติตามตัว</text>
+                <text x="152" y="352" fill="#fecdd3" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ที่เต้านมหรือส่วนต่าง ๆ ของร่างกาย</text>
+
+                <rect x="494" y="266" width="402" height="122" rx="18" fill="#311622" stroke="#fbbf24" stroke-width="2.2"/>
+                <circle cx="540" cy="327" r="24" fill="#d97706"/><text x="540" y="335" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">8</text>
+                <text x="582" y="320" fill="#fffaf0" font-size="23" font-weight="700">หูอื้อ · เลือดกำเดาไหล</text>
+                <text x="582" y="352" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">อาการทางหูและจมูกที่เกิดซ้ำ</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>สัญญาณอันตราย 2.5–2.8</div>
+            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>สัญญาณอันตราย (5–8)</div>
           </div>
 
           <div class="ktv-scene" data-scene="c2_general">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1e2229"/>
-              <!-- Low battery vitality metaphor -->
-              <rect x="290" y="160" width="350" height="148" rx="20" fill="none" stroke="#94a3b8" stroke-width="8"/>
-              <rect x="640" y="206" width="26" height="56" rx="6" fill="#94a3b8"/>
-              <rect class="sv-blink" x="312" y="182" width="76" height="104" rx="10" fill="#fb7185"/>
-              <text class="sv-tag" x="480" y="376" text-anchor="middle" fill="#f1f5f9" font-size="28">อ่อนเพลีย · เบื่ออาหาร · น้ำหนักลด</text>
-              <text class="sv-sub" x="480" y="416" text-anchor="middle" fill="#cbd5e1" font-size="22">ร่างกายทรุดโทรม ไม่สดชื่น ไม่แจ่มใส</text>
+              <defs><linearGradient id="bg-gen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171b24"/><stop offset="100%" stop-color="#271c29"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-gen)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="96" text-anchor="middle" fill="#f8fafc" font-family="Anuphan,sans-serif" font-size="34" font-weight="700">อาการป่วยทั่วไปที่พบได้</text>
+              <g font-family="Anuphan,sans-serif" text-anchor="middle">
+                <rect x="82" y="150" width="182" height="214" rx="20" fill="#232936" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="142" y="196" width="62" height="32" rx="6" fill="none" stroke="#93c5fd" stroke-width="3"/>
+                <rect x="204" y="206" width="6" height="12" rx="2" fill="#93c5fd"/>
+                <rect x="148" y="202" width="16" height="20" rx="2" fill="#fb7185"/>
+                <text x="173" y="294" fill="#fffaf0" font-size="25" font-weight="700">อ่อนเพลีย</text>
+                <text x="173" y="324" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">ไม่สดชื่น ไม่แจ่มใส</text>
+
+                <rect x="286" y="150" width="182" height="214" rx="20" fill="#232936" stroke="#fbbf24" stroke-width="2"/>
+                <circle cx="377" cy="212" r="28" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="6 4"/>
+                <line x1="357" y1="232" x2="397" y2="192" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+                <text x="377" y="294" fill="#fffaf0" font-size="25" font-weight="700">เบื่ออาหาร</text>
+                <text x="377" y="324" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">รับประทานได้น้อยลง</text>
+
+                <rect x="490" y="150" width="182" height="214" rx="20" fill="#232936" stroke="#34d399" stroke-width="2"/>
+                <polyline points="542,196 568,214 592,208 620,234" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="604,234 620,234 620,218" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="581" y="294" fill="#fffaf0" font-size="25" font-weight="700">น้ำหนักลด</text>
+                <text x="581" y="324" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">ลดลงผิดปกติไม่รู้สาเหตุ</text>
+
+                <rect x="694" y="150" width="182" height="214" rx="20" fill="#232936" stroke="#fb7185" stroke-width="2"/>
+                <path d="M785 184 L813 234 L757 234 Z" fill="none" stroke="#fda4af" stroke-width="3.5" stroke-linejoin="round"/>
+                <line x1="785" y1="201" x2="785" y2="218" stroke="#fda4af" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="785" cy="226" r="2.8" fill="#fda4af"/>
+                <text x="785" y="294" fill="#fffaf0" font-size="25" font-weight="700">ทรุดโทรม</text>
+                <text x="785" y="324" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">ร่างกายอ่อนแอลง</text>
+              </g>
             </svg>
             <div class="cine-caption" style="--cap-dot:#94a3b8"><span class="cine-caption-dot"></span>อาการป่วยทั่วไป</div>
           </div>
 
           <div class="ktv-scene" data-scene="c2_late">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#220f14"/>
-              <circle class="sv-pulse-fast" cx="480" cy="240" r="140" fill="#9f1239" opacity="0.28"/>
-              <circle class="sv-pulse" cx="480" cy="240" r="96" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="10 8"/>
-              <circle cx="480" cy="240" r="46" fill="#be123c" opacity="0.85"/>
-              <circle class="sv-float" cx="340" cy="180" r="24" fill="#e11d48" opacity="0.65"/>
-              <circle class="sv-float" cx="628" cy="176" r="22" fill="#e11d48" opacity="0.65" style="animation-delay:0.8s"/>
-              <circle class="sv-float" cx="614" cy="316" r="20" fill="#fb7185" opacity="0.58" style="animation-delay:1.2s"/>
-              <circle class="sv-float" cx="352" cy="310" r="18" fill="#fb7185" opacity="0.58" style="animation-delay:0.4s"/>
-              <text class="sv-tag" x="480" y="394" text-anchor="middle" fill="#ffe4e6" font-size="30">ระยะลุกลาม · กระจายตัว</text>
-              <text class="sv-sub" x="480" y="432" text-anchor="middle" fill="#fda4af" font-size="22">อาการสำคัญ: เจ็บปวดทุกข์ทรมาน</text>
+              <defs><radialGradient id="bg-late" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#5c1024"/><stop offset="65%" stop-color="#220c14"/><stop offset="100%" stop-color="#11080c"/></radialGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-late)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <g class="sv-pulse-fast" style="transform-origin:480px 214px">
+                <circle cx="480" cy="214" r="126" fill="#e11d48" opacity="0.16"/>
+                <circle cx="480" cy="214" r="88" fill="#e11d48" opacity="0.22"/>
+              </g>
+              <path d="M480 144 L548 264 L412 264 Z" fill="#4c0519" stroke="#fb7185" stroke-width="4" stroke-linejoin="round"/>
+              <line x1="480" y1="184" x2="480" y2="226" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="480" cy="244" r="6" fill="#fde68a"/>
+              <text x="480" y="338" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="38" font-weight="700">ระยะลุกลาม</text>
+              <text x="480" y="378" text-anchor="middle" fill="#fda4af" font-family="IBM Plex Sans Thai,sans-serif" font-size="22">อาการสำคัญที่สุดคือความเจ็บปวดที่ทุกข์ทรมาน</text>
             </svg>
             <div class="cine-caption" style="--cap-dot:#e11d48"><span class="cine-caption-dot"></span>อาการระยะลุกลาม</div>
           </div>
 
-          <!-- CLIP 03: + สาเหตุ (ภายนอกและภายในร่างกาย) -->
+          <!-- CLIP 03: สาเหตุและปัจจัยเสี่ยง -->
           <div class="ktv-scene" data-scene="c3_intro">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1d1815"/>
-              <rect x="86" y="128" width="368" height="296" rx="22" fill="#3b2114" stroke="#f59e0b" stroke-width="2.5"/>
-              <text class="sv-tag" x="270" y="216" text-anchor="middle" fill="#fbbf24" font-size="44">01</text>
-              <text class="sv-tag" x="270" y="278" text-anchor="middle" fill="#fffaf0" font-size="28">ปัจจัยภายนอก</text>
-              <text class="sv-sub" x="270" y="320" text-anchor="middle" fill="#fde68a" font-size="20">อาหาร · รังสี · ไวรัส · พยาธิ · พฤติกรรม</text>
-              <rect x="506" y="128" width="368" height="296" rx="22" fill="#1b2630" stroke="#38bdf8" stroke-width="2.5"/>
-              <text class="sv-tag" x="690" y="216" text-anchor="middle" fill="#38bdf8" font-size="44">02</text>
-              <text class="sv-tag" x="690" y="278" text-anchor="middle" fill="#f0f9ff" font-size="28">ปัจจัยภายใน (ส่วนน้อย)</text>
-              <text class="sv-sub" x="690" y="320" text-anchor="middle" fill="#bae6fd" font-size="20">กำเนิด · ภูมิคุ้มกัน · ขาดวิตามิน A / C</text>
+              <defs><linearGradient id="bg-c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1610"/><stop offset="100%" stop-color="#101c28"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-c3)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="34" font-weight="700">สาเหตุและปัจจัยเสี่ยง 2 ด้าน</text>
+              <rect x="86" y="136" width="368" height="244" rx="22" fill="#2d1d0c" stroke="#f59e0b" stroke-width="2.5"/>
+              <circle cx="270" cy="212" r="40" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/>
+              <circle cx="270" cy="212" r="16" fill="#fbbf24"/>
+              <g stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"><line x1="270" y1="184" x2="270" y2="178"/><line x1="270" y1="240" x2="270" y2="246"/><line x1="242" y1="212" x2="236" y2="212"/><line x1="298" y1="212" x2="304" y2="212"/></g>
+              <text x="270" y="294" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">สิ่งแวดล้อมภายนอก</text>
+              <text x="270" y="328" text-anchor="middle" fill="#fed7aa" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">อาหาร · รังสี · เชื้อไวรัส · พฤติกรรม</text>
+
+              <rect x="506" y="136" width="368" height="244" rx="22" fill="#102536" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="690" cy="212" r="40" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.5"/>
+              <path d="M674 198 Q690 226 706 198 M674 226 Q690 198 706 226" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="690" y="294" text-anchor="middle" fill="#bae6fd" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">ความผิดปกติภายใน</text>
+              <text x="690" y="328" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">พันธุกรรม · ภูมิคุ้มกัน · ขาดวิตามิน</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#f59e0b"><span class="cine-caption-dot"></span>สาเหตุ 2 ประเภทหลัก</div>
+            <div class="cine-caption" style="--cap-dot:#f59e0b"><span class="cine-caption-dot"></span>สาเหตุ 2 ด้านหลัก</div>
           </div>
 
           <div class="ktv-scene" data-scene="c3_food">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#241911"/>
-              <text class="sv-tag" x="480" y="88" text-anchor="middle" fill="#fbbf24" font-size="30">สารก่อมะเร็งในอาหารและเครื่องดื่ม</text>
-              <g transform="translate(64,140)">
-                <rect width="194" height="260" rx="16" fill="#362216" stroke="#f59e0b" stroke-width="2"/>
-                <circle class="sv-pulse" cx="97" cy="96" r="36" fill="#65a30d" opacity="0.72"/>
-                <text class="sv-tag" x="97" y="182" text-anchor="middle" fill="#fef3c7" font-size="22">Aflatoxin</text>
-                <text class="sv-sub" x="97" y="216" text-anchor="middle" fill="#fde68a" font-size="16">สารพิษเชื้อรา</text>
-              </g>
-              <g transform="translate(278,140)">
-                <rect width="194" height="260" rx="16" fill="#362216" stroke="#fb923c" stroke-width="2"/>
-                <path class="sv-drift" d="M62 122 Q 80 76, 97 104 T 134 72" fill="none" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
-                <text class="sv-tag" x="97" y="182" text-anchor="middle" fill="#ffedd5" font-size="21">Hydrocarbon</text>
-                <text class="sv-sub" x="97" y="216" text-anchor="middle" fill="#fed7aa" font-size="16">อาหารปิ้งย่าง</text>
-              </g>
-              <g transform="translate(492,140)">
-                <rect width="194" height="260" rx="16" fill="#362216" stroke="#f472b6" stroke-width="2"/>
-                <circle cx="80" cy="92" r="24" fill="#ec4899" opacity="0.7"/>
-                <circle cx="114" cy="106" r="20" fill="#a855f7" opacity="0.7"/>
-                <text class="sv-tag" x="97" y="182" text-anchor="middle" fill="#fce7f3" font-size="22">สีย้อมผ้า</text>
-                <text class="sv-sub" x="97" y="216" text-anchor="middle" fill="#fbcfe8" font-size="16">สีผสมอาหารต้องห้าม</text>
-              </g>
-              <g transform="translate(706,140)">
-                <rect width="194" height="260" rx="16" fill="#362216" stroke="#fb7185" stroke-width="2"/>
-                <rect x="65" y="64" width="64" height="68" rx="12" fill="#be123c" opacity="0.68" stroke="#fda4af" stroke-width="2"/>
-                <text class="sv-tag" x="97" y="182" text-anchor="middle" fill="#ffe4e6" font-size="21">Nitrosamine</text>
-                <text class="sv-sub" x="97" y="216" text-anchor="middle" fill="#fecdd3" font-size="16">สารเคมีถนอมอาหาร</text>
+              <defs><linearGradient id="bg-f3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#24150e"/><stop offset="100%" stop-color="#191318"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-f3)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">สารก่อมะเร็งในอาหารและเครื่องดื่ม</text>
+              <g font-family="Anuphan,sans-serif" text-anchor="middle">
+                <rect x="74" y="138" width="188" height="236" rx="20" fill="#2c1d12" stroke="#84cc16" stroke-width="2.2"/>
+                <circle cx="168" cy="212" r="32" fill="#3f6212" opacity="0.55"/>
+                <circle cx="154" cy="204" r="8" fill="#bef264"/><circle cx="178" cy="198" r="6" fill="#a3e635"/><circle cx="172" cy="224" r="9" fill="#84cc16"/>
+                <text x="168" y="294" fill="#ecfccb" font-size="22" font-weight="700">อะฟลาทอกซิน</text>
+                <text x="168" y="324" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">สารพิษจากเชื้อรา</text>
+
+                <rect x="282" y="138" width="188" height="236" rx="20" fill="#2f1712" stroke="#fb923c" stroke-width="2.2"/>
+                <path d="M376 180 C392 200 402 214 396 232 C390 246 362 246 356 230 C352 216 364 198 376 180 Z" fill="#f97316"/>
+                <path d="M376 202 C384 214 388 224 384 232 C378 238 370 238 368 230 C366 222 370 212 376 202 Z" fill="#fde047"/>
+                <text x="376" y="294" fill="#fed7aa" font-size="22" font-weight="700">ไฮโดรคาร์บอน</text>
+                <text x="376" y="324" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">จากการปิ้งย่างเกรียม</text>
+
+                <rect x="490" y="138" width="188" height="236" rx="20" fill="#261428" stroke="#c084fc" stroke-width="2.2"/>
+                <circle cx="584" cy="212" r="28" fill="#a855f7" opacity="0.8"/>
+                <circle cx="584" cy="212" r="14" fill="#e879f9"/>
+                <text x="584" y="294" fill="#f3e8ff" font-size="22" font-weight="700">สีย้อมผ้า</text>
+                <text x="584" y="324" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">ปนเปื้อนเป็นสีผสมอาหาร</text>
+
+                <rect x="698" y="138" width="188" height="236" rx="20" fill="#2f141e" stroke="#fb7185" stroke-width="2.2"/>
+                <path d="M776 182 L808 182 L808 202 L820 238 C822 244 818 248 812 248 L772 248 C766 248 762 244 764 238 L776 202 Z" fill="#9f1239" stroke="#fda4af" stroke-width="2.5"/>
+                <circle cx="786" cy="228" r="4" fill="#fecdd3"/><circle cx="798" cy="236" r="3" fill="#fecdd3"/>
+                <text x="792" y="294" fill="#ffe4e6" font-size="22" font-weight="700">ไนโตรซามีน</text>
+                <text x="792" y="324" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="16">สารเคมีถนอมอาหาร</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fb923c"><span class="cine-caption-dot"></span>1.1 สารก่อมะเร็งในอาหาร</div>
+            <div class="cine-caption" style="--cap-dot:#fb923c"><span class="cine-caption-dot"></span>สารก่อมะเร็งในอาหาร</div>
           </div>
 
           <div class="ktv-scene" data-scene="c3_radiation">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#231c0f"/>
-              <!-- Sun UV -->
-              <circle class="sv-pulse" cx="270" cy="240" r="78" fill="#f59e0b" opacity="0.82"/>
-              <g class="sv-spin" stroke="#fde68a" stroke-width="6" stroke-linecap="round">
-                <line x1="270" y1="120" x2="270" y2="146"/><line x1="270" y1="334" x2="270" y2="360"/>
-                <line x1="150" y1="240" x2="176" y2="240"/><line x1="364" y1="240" x2="390" y2="240"/>
-                <line x1="186" y1="156" x2="205" y2="175"/><line x1="335" y1="305" x2="354" y2="324"/>
-                <line x1="354" y1="156" x2="335" y2="175"/><line x1="205" y1="305" x2="186" y2="324"/>
+              <defs><linearGradient id="bg-rad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#19160a"/><stop offset="100%" stop-color="#111a28"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-rad)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">รังสีเอกซเรย์ และรังสี UV จากแสงแดด</text>
+              <rect x="92" y="136" width="364" height="248" rx="22" fill="#132234" stroke="#38bdf8" stroke-width="2.5"/>
+              <g class="sv-spin" style="transform-origin:274px 226px">
+                <circle cx="274" cy="226" r="54" fill="#0c4a6e" opacity="0.45"/>
+                <path d="M274 226 L252 182 A50 50 0 0 1 296 182 Z" fill="#38bdf8"/>
+                <path d="M274 226 L320 242 A50 50 0 0 1 296 270 Z" fill="#38bdf8"/>
+                <path d="M274 226 L252 270 A50 50 0 0 1 228 242 Z" fill="#38bdf8"/>
+                <circle cx="274" cy="226" r="14" fill="#082f49" stroke="#bae6fd" stroke-width="3"/>
               </g>
-              <text class="sv-tag" x="270" y="422" text-anchor="middle" fill="#fde68a" font-size="26">รังสี UV จากแสงแดด</text>
-              <!-- X-Ray -->
-              <g transform="translate(690,240)">
-                <polygon class="sv-pulse" points="0,-78 68,48 -68,48" fill="none" stroke="#38bdf8" stroke-width="6"/>
-                <circle r="18" fill="#38bdf8"/>
-                <text class="sv-tag" y="182" text-anchor="middle" fill="#bae6fd" font-size="26">รังสีเอกซเรย์ (X-Ray)</text>
+              <text x="274" y="330" text-anchor="middle" fill="#bae6fd" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">รังสีเอกซเรย์</text>
+              <text x="274" y="358" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">การรับรังสีสะสมเกินจำเป็น</text>
+
+              <rect x="504" y="136" width="364" height="248" rx="22" fill="#2c1d09" stroke="#fbbf24" stroke-width="2.5"/>
+              <g class="sv-pulse" style="transform-origin:686px 226px">
+                <circle cx="686" cy="226" r="54" fill="#f59e0b" opacity="0.22"/>
+                <circle cx="686" cy="226" r="32" fill="#fbbf24"/>
               </g>
+              <g stroke="#fde68a" stroke-width="5" stroke-linecap="round">
+                <line x1="686" y1="168" x2="686" y2="182"/><line x1="686" y1="270" x2="686" y2="284"/>
+                <line x1="628" y1="226" x2="642" y2="226"/><line x1="730" y1="226" x2="744" y2="226"/>
+                <line x1="646" y1="186" x2="656" y2="196"/><line x1="716" y1="256" x2="726" y2="266"/>
+                <line x1="726" y1="186" x2="716" y2="196"/><line x1="656" y1="256" x2="646" y2="266"/>
+              </g>
+              <text x="686" y="330" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">รังสี UV แสงแดด</text>
+              <text x="686" y="358" text-anchor="middle" fill="#fed7aa" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">เสี่ยงมะเร็งผิวหนังเมื่อโดนแดดจัดนาน</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>1.2 รังสีเอกซเรย์ &amp; รังสี UV</div>
+            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>รังสีเอกซเรย์ &amp; UV</div>
           </div>
 
           <div class="ktv-scene" data-scene="c3_virus">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#181c22"/>
-              <g transform="translate(220,250)">
-                <circle class="sv-pulse" r="58" fill="#0d9488" opacity="0.48" stroke="#5eead4" stroke-width="3"/>
-                <text class="sv-tag" y="8" text-anchor="middle" fill="#ccfbf1" font-size="26">HBV</text>
-                <text class="sv-tag" y="106" text-anchor="middle" fill="#fffaf0" font-size="22">ไวรัสตับอักเสบบี</text>
-              </g>
-              <g transform="translate(480,250)">
-                <circle class="sv-pulse-fast" r="58" fill="#be185d" opacity="0.48" stroke="#f9a8d4" stroke-width="3"/>
-                <text class="sv-tag" y="8" text-anchor="middle" fill="#fce7f3" font-size="26">HPV</text>
-                <text class="sv-tag" y="106" text-anchor="middle" fill="#fffaf0" font-size="22">ไวรัสแพปพิลโลมา</text>
-              </g>
-              <g transform="translate(740,250)">
-                <ellipse class="sv-drift" cx="0" cy="0" rx="64" ry="26" fill="#7c2d12" stroke="#fdba74" stroke-width="3"/>
-                <text class="sv-tag" y="106" text-anchor="middle" fill="#fed7aa" font-size="22">พยาธิใบไม้ในตับ</text>
+              <defs><linearGradient id="bg-vir" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1021"/><stop offset="100%" stop-color="#141e21"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-vir)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fbcfe8" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">เชื้อไวรัส และพยาธิใบไม้ในตับ</text>
+              <g font-family="Anuphan,sans-serif" text-anchor="middle">
+                <rect x="74" y="138" width="252" height="242" rx="22" fill="#2b1222" stroke="#f472b6" stroke-width="2.5"/>
+                <g class="sv-float">
+                  <circle cx="200" cy="222" r="34" fill="#be185d" stroke="#f9a8d4" stroke-width="3"/>
+                  <g stroke="#fbcfe8" stroke-width="4" stroke-linecap="round"><line x1="200" y1="176" x2="200" y2="186"/><line x1="200" y1="258" x2="200" y2="268"/><line x1="154" y1="222" x2="164" y2="222"/><line x1="236" y1="222" x2="246" y2="222"/></g>
+                  <text x="200" y="229" fill="#fff" font-size="18" font-weight="700">HBV</text>
+                </g>
+                <text x="200" y="306" fill="#fbcfe8" font-size="24" font-weight="700">ไวรัสตับอักเสบบี</text>
+                <text x="200" y="336" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">เพิ่มความเสี่ยงมะเร็งตับ</text>
+
+                <rect x="354" y="138" width="252" height="242" rx="22" fill="#23122b" stroke="#c084fc" stroke-width="2.5"/>
+                <g class="sv-pulse" style="transform-origin:480px 222px">
+                  <circle cx="480" cy="222" r="34" fill="#7e22ce" stroke="#d8b4fe" stroke-width="3"/>
+                  <text x="480" y="229" fill="#fff" font-size="18" font-weight="700">HPV</text>
+                </g>
+                <text x="480" y="306" fill="#e9d5ff" font-size="24" font-weight="700">ไวรัส HPV</text>
+                <text x="480" y="336" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">สัมพันธ์กับมะเร็งปากมดลูก</text>
+
+                <rect x="634" y="138" width="252" height="242" rx="22" fill="#2a1612" stroke="#fb923c" stroke-width="2.5"/>
+                <g class="sv-drift">
+                  <path d="M708 226 C726 198 784 196 814 218 C824 226 816 240 796 244 C760 250 718 242 708 226 Z" fill="#9a3412" stroke="#fdba74" stroke-width="3"/>
+                  <circle cx="726" cy="224" r="4" fill="#fed7aa"/>
+                </g>
+                <text x="760" y="306" fill="#fed7aa" font-size="24" font-weight="700">พยาธิใบไม้ในตับ</text>
+                <text x="760" y="336" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">จากปลาน้ำจืดสุก ๆ ดิบ ๆ</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#f472b6"><span class="cine-caption-dot"></span>1.3–1.4 เชื้อไวรัส &amp; พยาธิใบไม้ในตับ</div>
+            <div class="cine-caption" style="--cap-dot:#f472b6"><span class="cine-caption-dot"></span>เชื้อไวรัส &amp; พยาธิ</div>
           </div>
 
           <div class="ktv-scene" data-scene="c3_habit">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1e1717"/>
-              <g transform="translate(270,250)">
-                <rect x="-80" y="-12" width="132" height="24" rx="4" fill="#f1f5f9"/>
-                <rect x="20" y="-12" width="32" height="24" rx="4" fill="#d97706"/>
-                <rect x="-80" y="-12" width="12" height="24" fill="#ef4444"/>
-                <circle class="sv-float" cx="-90" cy="-48" r="18" fill="#cbd5e1" opacity="0.45"/>
-                <circle class="sv-float" cx="-106" cy="-76" r="24" fill="#94a3b8" opacity="0.32" style="animation-delay:0.6s"/>
-                <circle r="106" fill="none" stroke="#fb7185" stroke-width="7"/>
-                <line x1="-74" y1="-74" x2="74" y2="74" stroke="#fb7185" stroke-width="7"/>
-                <text class="sv-tag" y="150" text-anchor="middle" fill="#fecdd3" font-size="28">การสูบบุหรี่</text>
-              </g>
-              <g transform="translate(690,250)">
-                <path d="M-36 -54 L36 -54 L26 62 L-26 62 Z" fill="none" stroke="#fde68a" stroke-width="4"/>
-                <rect x="-28" y="-12" width="56" height="68" fill="#d97706" opacity="0.58"/>
-                <circle r="106" fill="none" stroke="#fb7185" stroke-width="7"/>
-                <line x1="-74" y1="-74" x2="74" y2="74" stroke="#fb7185" stroke-width="7"/>
-                <text class="sv-tag" y="150" text-anchor="middle" fill="#fecdd3" font-size="28">การดื่มแอลกอฮอล์</text>
-              </g>
+              <defs><linearGradient id="bg-hab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#201116"/><stop offset="100%" stop-color="#1a181e"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-hab)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fda4af" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">พฤติกรรมเสี่ยงสำคัญ</text>
+              <rect x="92" y="138" width="364" height="244" rx="22" fill="#2d151b" stroke="#fb7185" stroke-width="2.5"/>
+              <!-- Cigarette illustration -->
+              <rect x="192" y="218" width="128" height="20" rx="4" fill="#f8fafc"/>
+              <rect x="192" y="218" width="36" height="20" rx="4" fill="#d97706"/>
+              <rect x="316" y="218" width="8" height="20" rx="2" fill="#f43f5e"/>
+              <path d="M324 210 C328 192 316 184 328 168" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" opacity="0.6" class="sv-float"/>
+              <text x="274" y="302" text-anchor="middle" fill="#ffe4e6" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">การสูบบุหรี่</text>
+              <text x="274" y="334" text-anchor="middle" fill="#fda4af" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">มะเร็งปอด · กล่องเสียง · ช่องปาก</text>
+
+              <rect x="504" y="138" width="364" height="244" rx="22" fill="#2c1e0e" stroke="#fbbf24" stroke-width="2.5"/>
+              <!-- Glass illustration -->
+              <path d="M664 184 L708 184 L700 242 C698 250 674 250 672 242 Z" fill="#b45309" stroke="#fde68a" stroke-width="3"/>
+              <path d="M674 206 L698 206 L695 236 L677 236 Z" fill="#fbbf24" opacity="0.7"/>
+              <text x="686" y="302" text-anchor="middle" fill="#fef3c7" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">การดื่มแอลกอฮอล์</text>
+              <text x="686" y="334" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">เพิ่มความเสี่ยงมะเร็งตับสูง</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>1.5 พฤติกรรมเสี่ยง</div>
+            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>พฤติกรรมเสี่ยง</div>
           </div>
 
           <div class="ktv-scene" data-scene="c3_internal">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#17212b"/>
-              <text class="sv-tag" x="480" y="96" text-anchor="middle" fill="#7dd3fc" font-size="30">ความผิดปกติภายในร่างกาย (ส่วนน้อย)</text>
-              <g transform="translate(96,158)">
-                <rect width="234" height="236" rx="18" fill="#1f3142" stroke="#38bdf8" stroke-width="2"/>
-                <circle class="sv-pulse" cx="117" cy="90" r="36" fill="#e2e8f0" opacity="0.82"/>
-                <text class="sv-tag" x="117" y="168" text-anchor="middle" fill="#e0f2fe" font-size="20">มะเร็งเม็ดเลือดขาว</text>
-                <text class="sv-sub" x="117" y="198" text-anchor="middle" fill="#bae6fd" font-size="16">ตั้งแต่กำเนิด</text>
-              </g>
-              <g transform="translate(363,158)">
-                <rect width="234" height="236" rx="18" fill="#1f3142" stroke="#fbbf24" stroke-width="2"/>
-                <path d="M117 48 L156 68 L156 104 C156 126 138 140 117 148 C96 140 78 126 78 104 L78 68 Z" fill="none" stroke="#fbbf24" stroke-width="5" stroke-dasharray="10 6"/>
-                <text class="sv-tag" x="117" y="168" text-anchor="middle" fill="#fef3c7" font-size="20">ภูมิคุ้มกันบกพร่อง</text>
-                <text class="sv-sub" x="117" y="198" text-anchor="middle" fill="#fde68a" font-size="16">ร่างกายป้องกันลดลง</text>
-              </g>
-              <g transform="translate(630,158)">
-                <rect width="234" height="236" rx="18" fill="#1f3142" stroke="#fb923c" stroke-width="2"/>
-                <text class="sv-tag" x="117" y="102" text-anchor="middle" fill="#fdba74" font-size="40">A · C</text>
-                <text class="sv-tag" x="117" y="168" text-anchor="middle" fill="#ffedd5" font-size="20">ภาวะทุพโภชนาการ</text>
-                <text class="sv-sub" x="117" y="198" text-anchor="middle" fill="#fed7aa" font-size="16">ขาดวิตามินเอ / ซี</text>
+              <defs><linearGradient id="bg-int" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1c2e"/><stop offset="100%" stop-color="#151b2c"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-int)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="96" text-anchor="middle" fill="#bae6fd" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">ความผิดปกติภายในร่างกาย (ส่วนน้อย)</text>
+              <g font-family="Anuphan,sans-serif" text-anchor="middle">
+                <rect x="74" y="148" width="252" height="226" rx="22" fill="#13263c" stroke="#38bdf8" stroke-width="2.5"/>
+                <circle cx="200" cy="222" r="34" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="2.5"/>
+                <circle cx="192" cy="216" r="10" fill="#e0f2fe"/><circle cx="212" cy="230" r="7" fill="#bae6fd"/>
+                <text x="200" y="298" fill="#e0f2fe" font-size="22" font-weight="700">เม็ดเลือดขาวผิดปกติ</text>
+                <text x="200" y="328" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">เป็นมาตั้งแต่กำเนิด</text>
+
+                <rect x="354" y="148" width="252" height="226" rx="22" fill="#19213b" stroke="#818cf8" stroke-width="2.5"/>
+                <path d="M480 184 L512 198 L512 222 C512 242 496 254 480 260 C464 254 448 242 448 222 L448 198 Z" fill="none" stroke="#a5b4fc" stroke-width="3.5" stroke-dasharray="5 4"/>
+                <text x="480" y="298" fill="#e0e7ff" font-size="22" font-weight="700">ภูมิคุ้มกันบกพร่อง</text>
+                <text x="480" y="328" fill="#94a3b8" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">ร่างกายต้านทานเซลล์ผิดปกติได้น้อย</text>
+
+                <rect x="634" y="148" width="252" height="226" rx="22" fill="#2a1f10" stroke="#fbbf24" stroke-width="2.5"/>
+                <circle cx="732" cy="222" r="24" fill="#d97706"/><text x="732" y="230" fill="#fff" font-size="22" font-weight="700">A</text>
+                <circle cx="788" cy="222" r="24" fill="#ea580c"/><text x="788" y="230" fill="#fff" font-size="22" font-weight="700">C</text>
+                <text x="760" y="298" fill="#fef3c7" font-size="22" font-weight="700">ภาวะทุพโภชนาการ</text>
+                <text x="760" y="328" fill="#cbd5e1" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">ขาดวิตามินเอ และวิตามินซี</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#38bdf8"><span class="cine-caption-dot"></span>2. ความผิดปกติภายในร่างกาย</div>
+            <div class="cine-caption" style="--cap-dot:#38bdf8"><span class="cine-caption-dot"></span>ปัจจัยภายในร่างกาย</div>
           </div>
 
-          <!-- CLIP 04: + การป้องกันโรคมะเร็ง (ข้อ ๑–๗) -->
+          <!-- CLIP 04: การป้องกันด้านอาหารและพฤติกรรมเสี่ยง -->
           <div class="ktv-scene" data-scene="c4_intro">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#0f231e"/>
-              <g class="sv-pulse" transform="translate(480,224)">
-                <path d="M0 -98 L88 -62 L88 26 C88 80 48 112 0 132 C-48 112 -88 80 -88 26 L-88 -62 Z" fill="#115e59" opacity="0.62" stroke="#5eead4" stroke-width="4"/>
-                <path d="M-28 8 L-6 30 L34 -18" fill="none" stroke="#a7f3d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs><radialGradient id="bg-c4" cx="50%" cy="46%" r="60%"><stop offset="0%" stop-color="#0d3b31"/><stop offset="100%" stop-color="#0a161c"/></radialGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-c4)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <g class="sv-pulse" style="transform-origin:480px 218px">
+                <circle cx="480" cy="218" r="118" fill="#10b981" opacity="0.16"/>
+                <path d="M480 120 L558 154 L558 214 C558 264 522 296 480 314 C438 296 402 264 402 214 L402 154 Z" fill="#0f766e" stroke="#6ee7b7" stroke-width="4" filter="url(#subtle-shadow)"/>
+                <path d="M446 218 L470 242 L520 186" fill="none" stroke="#d1fae5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
-              <text class="sv-tag" x="480" y="408" text-anchor="middle" fill="#ecfdf5" font-size="34">ป้องกันโรคมะเร็ง (ข้อ 1–7)</text>
+              <text x="480" y="362" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="38" font-weight="700">วิธีป้องกันโรคมะเร็ง</text>
+              <text x="480" y="396" text-anchor="middle" fill="#a7f3d0" font-family="IBM Plex Sans Thai,sans-serif" font-size="21">เลี่ยงอาหารเสี่ยง · งดบุหรี่และแอลกอฮอล์ · ปกป้องผิวจากแดด</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>ป้องกันโรคมะเร็ง · ข้อ 1–7</div>
+            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>การป้องกันโรคมะเร็ง</div>
           </div>
 
           <div class="ktv-scene" data-scene="c4_diet_avoid">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#132320"/>
-              <text class="sv-tag" x="480" y="76" text-anchor="middle" fill="#a7f3d0" font-size="28">เลี่ยงอาหารเสี่ยง (ข้อ 1–4)</text>
-              <g transform="translate(80,118)">
-                <rect width="380" height="148" rx="16" fill="#1a342e" stroke="#34d399" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#6ee7b7" font-size="28">ข้อ 1 · ไม่กินอาหารมีรา</text>
-                <text class="sv-sub" x="28" y="96" fill="#d1fae5" font-size="20">ป้องกันมะเร็งตับ</text>
-              </g>
-              <g transform="translate(500,118)">
-                <rect width="380" height="148" rx="16" fill="#1a342e" stroke="#fbbf24" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fde68a" font-size="28">ข้อ 2 · ลดอาหารไขมัน</text>
-                <text class="sv-sub" x="28" y="96" fill="#fef3c7" font-size="19">ลดเสี่ยงเต้านม · ลำไส้ใหญ่ · ต่อมลูกหมาก</text>
-              </g>
-              <g transform="translate(80,296)">
-                <rect width="380" height="162" rx="16" fill="#1a342e" stroke="#fb923c" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fdba74" font-size="26">ข้อ 3 · ลดดอง/เค็ม/ปิ้งย่าง</text>
-                <text class="sv-sub" x="28" y="94" fill="#ffedd5" font-size="18">รมควัน &amp; เกลือไนเตรต-ไนไตรต์</text>
-                <text class="sv-sub" x="28" y="126" fill="#fed7aa" font-size="17">หลอดอาหาร · กระเพาะ · ลำไส้ใหญ่</text>
-              </g>
-              <g transform="translate(500,296)">
-                <rect width="380" height="162" rx="16" fill="#1a342e" stroke="#fb7185" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fda4af" font-size="26">ข้อ 4 · ไม่กินของสุก ๆ ดิบ ๆ</text>
-                <text class="sv-sub" x="28" y="94" fill="#ffe4e6" font-size="18">เช่น ก้อยปลา ปลาจ่อม</text>
-                <text class="sv-sub" x="28" y="126" fill="#fecdd3" font-size="17">เสี่ยงพยาธิใบไม้ในตับ · มะเร็งท่อน้ำดี</text>
+              <defs><linearGradient id="bg-c4d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d231e"/><stop offset="100%" stop-color="#191b14"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-c4d)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="88" text-anchor="middle" fill="#a7f3d0" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">อาหารที่ควรหลีกเลี่ยงและลดปริมาณ</text>
+              <g font-family="Anuphan,sans-serif">
+                <rect x="64" y="124" width="402" height="118" rx="18" fill="#132e27" stroke="#34d399" stroke-width="2.2"/>
+                <circle cx="110" cy="183" r="22" fill="#065f46" stroke="#6ee7b7" stroke-width="2"/><line x1="96" y1="197" x2="124" y2="169" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+                <text x="150" y="176" fill="#fffaf0" font-size="23" font-weight="700">ไม่กินอาหารที่มีราขึ้น</text>
+                <text x="150" y="206" fill="#a7f3d0" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ป้องกันมะเร็งตับ</text>
+
+                <rect x="494" y="124" width="402" height="118" rx="18" fill="#2c2010" stroke="#fbbf24" stroke-width="2.2"/>
+                <circle cx="540" cy="183" r="22" fill="#78350f" stroke="#fde68a" stroke-width="2"/><line x1="526" y1="197" x2="554" y2="169" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+                <text x="580" y="176" fill="#fffaf0" font-size="23" font-weight="700">ลดอาหารไขมันสูง</text>
+                <text x="580" y="206" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ลดเสี่ยงเต้านม ลำไส้ใหญ่ ต่อมลูกหมาก</text>
+
+                <rect x="64" y="264" width="402" height="118" rx="18" fill="#2c1914" stroke="#fb923c" stroke-width="2.2"/>
+                <circle cx="110" cy="323" r="22" fill="#7c2d12" stroke="#fdba74" stroke-width="2"/><line x1="96" y1="337" x2="124" y2="309" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+                <text x="150" y="316" fill="#fffaf0" font-size="23" font-weight="700">ลดของดอง เค็ม ปิ้งย่าง รมควัน</text>
+                <text x="150" y="346" fill="#fed7aa" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">และอาหารใส่ไนเตรต-ไนไตรต์</text>
+
+                <rect x="494" y="264" width="402" height="118" rx="18" fill="#2d131c" stroke="#fb7185" stroke-width="2.2"/>
+                <circle cx="540" cy="323" r="22" fill="#881337" stroke="#fda4af" stroke-width="2"/><line x1="526" y1="337" x2="554" y2="309" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+                <text x="580" y="316" fill="#fffaf0" font-size="23" font-weight="700">ไม่กินของสุก ๆ ดิบ ๆ</text>
+                <text x="580" y="346" fill="#fecdd3" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">เช่น ก้อยปลา ปลาจ่อม (พยาธิใบไม้ในตับ)</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>ป้องกันข้อ 1–4 · ด้านอาหาร</div>
+            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>ด้านอาหารที่ควรเลี่ยง</div>
           </div>
 
           <div class="ktv-scene" data-scene="c4_smoke_alc">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1c1917"/>
-              <g transform="translate(96,120)">
-                <rect width="368" height="300" rx="22" fill="#32181a" stroke="#fb7185" stroke-width="2.5"/>
-                <text class="sv-tag" x="184" y="88" text-anchor="middle" fill="#fda4af" font-size="34">ข้อ 5</text>
-                <text class="sv-tag" x="184" y="148" text-anchor="middle" fill="#fffaf0" font-size="26">หยุด/ลดสูบบุหรี่</text>
-                <text class="sv-sub" x="184" y="196" text-anchor="middle" fill="#fecdd3" font-size="20">เสี่ยงมะเร็งปอด · กล่องเสียง</text>
-                <text class="sv-sub" x="184" y="232" text-anchor="middle" fill="#fda4af" font-size="18">เคี้ยวยาสูบ → ช่องปาก &amp; ช่องคอ</text>
-              </g>
-              <g transform="translate(496,120)">
-                <rect width="368" height="300" rx="22" fill="#322114" stroke="#fbbf24" stroke-width="2.5"/>
-                <text class="sv-tag" x="184" y="88" text-anchor="middle" fill="#fde68a" font-size="34">ข้อ 6</text>
-                <text class="sv-tag" x="184" y="148" text-anchor="middle" fill="#fffaf0" font-size="26">ลดการดื่มแอลกอฮอล์</text>
-                <text class="sv-sub" x="184" y="196" text-anchor="middle" fill="#fef3c7" font-size="20">เสี่ยงมะเร็งตับ</text>
-                <text class="sv-sub" x="184" y="232" text-anchor="middle" fill="#fde68a" font-size="18">ร่วมบุหรี่ → ช่องปาก คอ กล่องเสียง หลอดอาหาร</text>
-              </g>
+              <defs><linearGradient id="bg-no" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#221015"/><stop offset="100%" stop-color="#111d1c"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-no)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#ffe4e6" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">หยุดสูบบุหรี่ และลดแอลกอฮอล์</text>
+              <rect x="92" y="138" width="364" height="244" rx="22" fill="#2b141a" stroke="#fb7185" stroke-width="2.5"/>
+              <circle cx="274" cy="220" r="50" fill="none" stroke="#f43f5e" stroke-width="7"/>
+              <line x1="238" y1="256" x2="310" y2="184" stroke="#f43f5e" stroke-width="7" stroke-linecap="round"/>
+              <rect x="242" y="213" width="64" height="14" rx="3" fill="#f8fafc"/>
+              <text x="274" y="310" text-anchor="middle" fill="#fffaf0" font-size="25" font-weight="700" font-family="Anuphan,sans-serif">งดบุหรี่และยาสูบ</text>
+              <text x="274" y="342" text-anchor="middle" fill="#fda4af" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ลดเสี่ยงปอด · กล่องเสียง · ช่องปาก</text>
+
+              <rect x="504" y="138" width="364" height="244" rx="22" fill="#281d0e" stroke="#fbbf24" stroke-width="2.5"/>
+              <circle cx="686" cy="220" r="50" fill="none" stroke="#f59e0b" stroke-width="7"/>
+              <line x1="650" y1="256" x2="722" y2="184" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+              <path d="M672 198 L700 198 L694 236 L678 236 Z" fill="#fde68a"/>
+              <text x="686" y="310" text-anchor="middle" fill="#fffaf0" font-size="25" font-weight="700" font-family="Anuphan,sans-serif">ลดแอลกอฮอล์</text>
+              <text x="686" y="342" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ลดความเสี่ยงมะเร็งตับ</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>ป้องกันข้อ 5–6 · บุหรี่ &amp; แอลกอฮอล์</div>
+            <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>บุหรี่ &amp; แอลกอฮอล์</div>
           </div>
 
           <div class="ktv-scene" data-scene="c4_sun">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <defs><linearGradient id="g-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b2608"/><stop offset="100%" stop-color="#17120c"/></linearGradient></defs>
-              <rect width="960" height="540" fill="url(#g-sun)"/>
-              <circle class="sv-pulse" cx="480" cy="176" r="76" fill="#f59e0b" opacity="0.88"/>
-              <!-- Protective umbrella arc -->
-              <path d="M310 310 Q 480 180, 650 310 Z" fill="#0f766e" stroke="#99f6e4" stroke-width="4"/>
-              <line x1="480" y1="310" x2="480" y2="386" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
-              <text class="sv-tag" x="480" y="446" text-anchor="middle" fill="#fef3c7" font-size="28">ข้อ 7 · เลี่ยงแสงแดดจัดนานเกินไป</text>
-              <text class="sv-sub" x="480" y="482" text-anchor="middle" fill="#fde68a" font-size="20">ลดความเสี่ยงมะเร็งผิวหนัง</text>
+              <defs><radialGradient id="bg-sun" cx="50%" cy="38%" r="58%"><stop offset="0%" stop-color="#4d2c0b"/><stop offset="60%" stop-color="#1e1810"/><stop offset="100%" stop-color="#0e161d"/></radialGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-sun)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <g class="sv-pulse" style="transform-origin:480px 186px">
+                <circle cx="480" cy="186" r="82" fill="#f59e0b" opacity="0.24"/>
+                <circle cx="480" cy="186" r="46" fill="#fbbf24"/>
+              </g>
+              <path d="M368 292 C368 236 592 236 592 292 Z" fill="#0f766e" stroke="#6ee7b7" stroke-width="3"/>
+              <line x1="480" y1="292" x2="480" y2="334" stroke="#d1fae5" stroke-width="6" stroke-linecap="round"/>
+              <text x="480" y="376" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="34" font-weight="700">เลี่ยงแสงแดดจัดนานเกินไป</text>
+              <text x="480" y="408" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="20">ช่วยป้องกันผิวหนังถูกทำลายและลดเสี่ยงมะเร็งผิวหนัง</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>ป้องกันข้อ 7 · แสงแดด</div>
+            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>ป้องกันแสงแดดจัด</div>
           </div>
 
-          <!-- CLIP 05: + การป้องกันโรคมะเร็ง (ข้อ ๘–๑๔) -->
+          <!-- CLIP 05: โภชนาการและตรวจสุขภาพ -->
           <div class="ktv-scene" data-scene="c5_crucifer">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#10251c"/>
-              <g class="sv-float" transform="translate(270,220)">
-                <circle cx="-26" cy="-10" r="40" fill="#16a34a"/>
-                <circle cx="24" cy="-16" r="38" fill="#22c55e"/>
-                <circle cx="0" cy="-40" r="34" fill="#4ade80"/>
-                <rect x="-12" y="18" width="24" height="58" rx="8" fill="#86efac"/>
+              <defs><linearGradient id="bg-veg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#092618"/><stop offset="100%" stop-color="#142b1c"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-veg)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#86efac" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">ผักตระกูลกะหล่ำ และอาหารกากใยสูง</text>
+              <rect x="86" y="136" width="372" height="248" rx="22" fill="#0f3321" stroke="#22c55e" stroke-width="2.5"/>
+              <!-- Broccoli illustration -->
+              <rect x="260" y="232" width="24" height="44" rx="8" fill="#86efac"/>
+              <g class="sv-float">
+                <circle cx="242" cy="212" r="24" fill="#16a34a"/>
+                <circle cx="272" cy="198" r="28" fill="#22c55e"/>
+                <circle cx="302" cy="214" r="24" fill="#15803d"/>
               </g>
-              <text class="sv-tag" x="480" y="188" fill="#a7f3d0" font-size="28">ข้อ 8 · ผักตระกูลกะหล่ำ</text>
-              <text class="sv-sub" x="480" y="230" fill="#ecfdf5" font-size="22">กะหล่ำปลี · ผักคะน้า · หัวผักกาด · บรอกโคลี</text>
-              <line x1="480" y1="264" x2="860" y2="264" stroke="#34d399" opacity="0.35" stroke-width="2"/>
-              <text class="sv-tag" x="480" y="314" fill="#fde68a" font-size="28">ข้อ 9 · อาหารกากใยสูง</text>
-              <text class="sv-sub" x="480" y="356" fill="#fef3c7" font-size="22">ผัก · ผลไม้ · ข้าวโพด · เมล็ดธัญพืช</text>
+              <text x="272" y="316" text-anchor="middle" fill="#dcfce7" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">ผักตระกูลกะหล่ำ</text>
+              <text x="272" y="348" text-anchor="middle" fill="#bbf7d0" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">กะหล่ำปลี · คะน้า · หัวผักกาด · บรอกโคลี</text>
+
+              <rect x="502" y="136" width="372" height="248" rx="22" fill="#222a10" stroke="#a3e635" stroke-width="2.5"/>
+              <!-- Grain/corn illustration -->
+              <ellipse cx="688" cy="218" rx="26" ry="44" fill="#facc15" stroke="#84cc16" stroke-width="4" transform="rotate(-18 688 218)"/>
+              <text x="688" y="316" text-anchor="middle" fill="#ecfccb" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">อาหารกากใยมาก</text>
+              <text x="688" y="348" text-anchor="middle" fill="#d9f99d" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ผัก · ผลไม้ · ข้าวโพด · เมล็ดธัญพืช</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>ป้องกันข้อ 8–9 · ผัก &amp; กากใย</div>
+            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>ผักกะหล่ำ &amp; กากใยสูง</div>
           </div>
 
           <div class="ktv-scene" data-scene="c5_vitamins">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#222011"/>
-              <g transform="translate(88,136)">
-                <rect width="368" height="270" rx="22" fill="#363214" stroke="#fbbf24" stroke-width="2.5"/>
-                <circle class="sv-pulse" cx="184" cy="90" r="42" fill="#f59e0b" opacity="0.86"/>
-                <text class="sv-tag" x="184" y="99" text-anchor="middle" fill="#1c1917" font-size="28">A</text>
-                <text class="sv-tag" x="184" y="176" text-anchor="middle" fill="#fef3c7" font-size="24">ข้อ 10 · เบตาแคโรทีน &amp; วิตามิน A</text>
-                <text class="sv-sub" x="184" y="216" text-anchor="middle" fill="#fde68a" font-size="18">ผักผลไม้สีเขียว-เหลือง · ป้องกันหลอดอาหาร ปอด</text>
-              </g>
-              <g transform="translate(504,136)">
-                <rect width="368" height="270" rx="22" fill="#183223" stroke="#34d399" stroke-width="2.5"/>
-                <circle class="sv-pulse" cx="184" cy="90" r="42" fill="#10b981" opacity="0.86" style="animation-delay:0.8s"/>
-                <text class="sv-tag" x="184" y="99" text-anchor="middle" fill="#052e16" font-size="28">B</text>
-                <text class="sv-tag" x="184" y="176" text-anchor="middle" fill="#ecfdf5" font-size="24">ข้อ 11 · วิตามิน B สูง</text>
-                <text class="sv-sub" x="184" y="216" text-anchor="middle" fill="#a7f3d0" font-size="18">ผักผลไม้ต่าง ๆ · ป้องกันหลอดอาหาร กระเพาะ</text>
-              </g>
+              <defs><linearGradient id="bg-vit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#19240f"/><stop offset="100%" stop-color="#2a1c0a"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-vit)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">วิตามินป้องกันมะเร็ง</text>
+              <rect x="86" y="136" width="372" height="248" rx="22" fill="#2e1f0a" stroke="#f59e0b" stroke-width="2.5"/>
+              <circle cx="272" cy="218" r="46" fill="#d97706" stroke="#fde68a" stroke-width="3"/>
+              <text x="272" y="232" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="42" font-weight="700">A</text>
+              <text x="272" y="308" text-anchor="middle" fill="#fef3c7" font-family="Anuphan,sans-serif" font-size="25" font-weight="700">เบตาแคโรทีน &amp; วิตามินเอ</text>
+              <text x="272" y="340" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ผักผลไม้สีเขียว-เหลือง ลดเสี่ยงปอด·หลอดอาหาร</text>
+
+              <rect x="502" y="136" width="372" height="248" rx="22" fill="#0f2d1f" stroke="#34d399" stroke-width="2.5"/>
+              <circle cx="688" cy="218" r="46" fill="#059669" stroke="#a7f3d0" stroke-width="3"/>
+              <text x="688" y="232" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="42" font-weight="700">B</text>
+              <text x="688" y="308" text-anchor="middle" fill="#d1fae5" font-family="Anuphan,sans-serif" font-size="25" font-weight="700">วิตามินบีสูง</text>
+              <text x="688" y="340" text-anchor="middle" fill="#a7f3d0" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ผักผลไม้ต่าง ๆ ป้องกันหลอดอาหาร·กระเพาะ</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>ป้องกันข้อ 10–11 · วิตามิน</div>
+            <div class="cine-caption" style="--cap-dot:#fbbf24"><span class="cine-caption-dot"></span>เบตาแคโรทีน &amp; วิตามิน A·B</div>
           </div>
 
           <div class="ktv-scene" data-scene="c5_screen">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#231823"/>
-              <g transform="translate(360,126)">
-                <rect width="240" height="218" rx="20" fill="#3a2138" stroke="#f9a8d4" stroke-width="3"/>
-                <rect width="240" height="54" rx="18" fill="#be185d"/>
-                <text class="sv-tag" x="120" y="36" text-anchor="middle" fill="#fff1f2" font-size="22">ตรวจสุขภาพ</text>
-                <text class="sv-tag" x="120" y="142" text-anchor="middle" fill="#fce7f3" font-size="56">1×</text>
-                <text class="sv-sub" x="120" y="182" text-anchor="middle" fill="#fbcfe8" font-size="20">อย่างน้อยปีละ 1 ครั้ง</text>
-              </g>
-              <text class="sv-tag" x="480" y="406" text-anchor="middle" fill="#fff1f2" font-size="26">ข้อ 12 · ตรวจมะเร็งเต้านมด้วยตนเองทุกวัน</text>
-              <text class="sv-sub" x="480" y="442" text-anchor="middle" fill="#fbcfe8" font-size="21">และพบแพทย์ตรวจมะเร็งปากมดลูกอย่างน้อยปีละ 1 ครั้ง</text>
+              <defs><linearGradient id="bg-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#250f20"/><stop offset="100%" stop-color="#111e2a"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-scr)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#fbcfe8" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">การตรวจคัดกรองสม่ำเสมอ (เพศหญิง)</text>
+              <rect x="86" y="136" width="372" height="248" rx="22" fill="#321327" stroke="#f472b6" stroke-width="2.5"/>
+              <circle cx="272" cy="218" r="44" fill="#831843" stroke="#fbcfe8" stroke-width="3"/>
+              <path d="M250 220 L265 235 L298 200" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="272" y="308" text-anchor="middle" fill="#fff1f2" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">ตรวจเต้านมด้วยตนเอง</text>
+              <text x="272" y="340" text-anchor="middle" fill="#fbcfe8" font-family="IBM Plex Sans Thai,sans-serif" font-size="20">เป็นประจำทุกวัน</text>
+
+              <rect x="502" y="136" width="372" height="248" rx="22" fill="#0f2736" stroke="#38bdf8" stroke-width="2.5"/>
+              <rect x="646" y="182" width="84" height="72" rx="12" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="3"/>
+              <rect x="646" y="182" width="84" height="20" rx="6" fill="#0284c7"/>
+              <text x="688" y="238" text-anchor="middle" fill="#fff" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">1×/ปี</text>
+              <text x="688" y="308" text-anchor="middle" fill="#f0f9ff" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">ตรวจมะเร็งปากมดลูก</text>
+              <text x="688" y="340" text-anchor="middle" fill="#bae6fd" font-family="IBM Plex Sans Thai,sans-serif" font-size="20">พบแพทย์อย่างน้อยปีละ 1 ครั้ง</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#f472b6"><span class="cine-caption-dot"></span>ป้องกันข้อ 12 · ตรวจคัดกรอง</div>
+            <div class="cine-caption" style="--cap-dot:#f472b6"><span class="cine-caption-dot"></span>การตรวจคัดกรอง</div>
           </div>
 
           <div class="ktv-scene" data-scene="c5_fitness">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#102226"/>
-              <g transform="translate(270,250)">
-                <line x1="-100" y1="0" x2="100" y2="0" stroke="#5eead4" stroke-width="7" stroke-linecap="round"/>
-                <polygon points="0,0 -24,62 24,62" fill="#0f766e"/>
-                <circle class="sv-pulse" cx="-74" cy="-24" r="22" fill="#fbbf24"/>
-                <circle class="sv-pulse" cx="74" cy="-24" r="22" fill="#34d399" style="animation-delay:0.8s"/>
-                <text class="sv-tag" y="128" text-anchor="middle" fill="#ecfdf5" font-size="25">ข้อ 13 · คุมน้ำหนักตัว</text>
-                <text class="sv-sub" y="162" text-anchor="middle" fill="#99f6e4" font-size="18">ลดเสี่ยงอ้วน · เต้านม · ลำไส้ใหญ่ · มดลูก</text>
-              </g>
-              <g transform="translate(690,250)">
-                <circle class="sv-pulse" r="68" fill="#0f766e" opacity="0.4" stroke="#2dd4bf" stroke-width="4"/>
-                <path d="M-44 6 L-18 6 L-6 -26 L12 30 L24 -4 L44 -4" fill="none" stroke="#99f6e4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                <text class="sv-tag" y="128" text-anchor="middle" fill="#ecfdf5" font-size="25">ข้อ 14 · ออกกำลังกาย</text>
-                <text class="sv-sub" y="162" text-anchor="middle" fill="#99f6e4" font-size="18">ลดอาหารพลังงานสูง</text>
-              </g>
+              <defs><linearGradient id="bg-fit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b2421"/><stop offset="100%" stop-color="#102030"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-fit)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#99f6e4" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">ควบคุมน้ำหนัก และออกกำลังกาย</text>
+              <rect x="86" y="136" width="372" height="248" rx="22" fill="#0f2e2b" stroke="#2dd4bf" stroke-width="2.5"/>
+              <rect x="226" y="182" width="92" height="80" rx="14" fill="#115e59" stroke="#5eead4" stroke-width="3"/>
+              <path d="M248 214 A24 24 0 0 1 296 214" fill="none" stroke="#fff" stroke-width="3.5"/>
+              <line x1="272" y1="214" x2="288" y2="198" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+              <text x="272" y="308" text-anchor="middle" fill="#ccfbf1" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">ควบคุมน้ำหนักตัว</text>
+              <text x="272" y="340" text-anchor="middle" fill="#99f6e4" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">โรคอ้วนเพิ่มเสี่ยงมดลูก·เต้านม·ลำไส้</text>
+
+              <rect x="502" y="136" width="372" height="248" rx="22" fill="#122738" stroke="#38bdf8" stroke-width="2.5"/>
+              <polyline points="622,226 654,226 668,186 688,256 706,204 720,226 756,226" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="sv-wave"/>
+              <text x="688" y="308" text-anchor="middle" fill="#e0f2fe" font-family="Anuphan,sans-serif" font-size="26" font-weight="700">ออกกำลังกายสม่ำเสมอ</text>
+              <text x="688" y="340" text-anchor="middle" fill="#bae6fd" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ลดอาหารที่ให้พลังงานสูง</text>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#2dd4bf"><span class="cine-caption-dot"></span>ป้องกันข้อ 13–14 · น้ำหนัก &amp; ออกกำลัง</div>
+            <div class="cine-caption" style="--cap-dot:#2dd4bf"><span class="cine-caption-dot"></span>น้ำหนัก &amp; ออกกำลังกาย</div>
           </div>
 
-          <!-- CLIP 06: เนื้องอก / อาการ · สาเหตุ · ป้องกัน -->
+          <!-- CLIP 06: เนื้องอก / อาการ สาเหตุ ป้องกัน -->
           <div class="ktv-scene" data-scene="c6_types">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#181b21"/>
-              <text class="sv-tag" x="480" y="84" text-anchor="middle" fill="#fde68a" font-size="30">เนื้องอก แบ่งออกเป็น 2 ชนิด</text>
-              <g transform="translate(270,270)">
-                <circle class="sv-pulse" r="88" fill="#0f766e" opacity="0.35" stroke="#5eead4" stroke-width="4"/>
-                <circle r="54" fill="#14b8a6" opacity="0.82"/>
-                <text class="sv-tag" y="138" text-anchor="middle" fill="#ccfbf1" font-size="25">ชนิดไม่ร้ายแรง</text>
-                <text class="sv-sub" y="170" text-anchor="middle" fill="#99f6e4" font-size="18">ขอบเขตเรียบ ไม่ลุกลาม</text>
+              <defs>
+                <linearGradient id="bg-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1b20"/><stop offset="50%" stop-color="#181924"/><stop offset="100%" stop-color="#2b0f1b"/></linearGradient>
+                <radialGradient id="ben-g" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#99f6e4"/><stop offset="100%" stop-color="#0f766e"/></radialGradient>
+                <radialGradient id="mal-g" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#fda4af"/><stop offset="100%" stop-color="#be123c"/></radialGradient>
+              </defs>
+              <rect width="960" height="540" fill="url(#bg-t6)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="90" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="34" font-weight="700">เนื้องอก แบ่งออกเป็น 2 ชนิด</text>
+              <rect x="86" y="128" width="368" height="260" rx="22" fill="#0d2a29" stroke="#2dd4bf" stroke-width="2.5"/>
+              <g class="sv-pulse" style="transform-origin:270px 224px">
+                <circle cx="270" cy="224" r="56" fill="url(#ben-g)" stroke="#99f6e4" stroke-width="3" filter="url(#subtle-shadow)"/>
+                <circle cx="256" cy="208" r="14" fill="#fff" opacity="0.28"/>
               </g>
-              <g transform="translate(690,270)">
-                <circle class="sv-pulse-fast" r="96" fill="#9f1239" opacity="0.34"/>
-                <path d="M-40 -52 C-8 -88 46 -64 62 -28 C98 10 66 56 32 68 C-14 94 -62 66 -66 26 C-96 -12 -74 -34 -40 -52 Z" fill="#e11d48" stroke="#fda4af" stroke-width="3"/>
-                <text class="sv-tag" y="138" text-anchor="middle" fill="#ffe4e6" font-size="25">ชนิดเนื้อร้าย (มะเร็ง)</text>
-                <text class="sv-sub" y="170" text-anchor="middle" fill="#fda4af" font-size="18">ขอบเขตไม่เรียบ ลุกลามได้</text>
+              <text x="270" y="324" text-anchor="middle" fill="#ccfbf1" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">ชนิดไม่ร้ายแรง</text>
+              <text x="270" y="356" text-anchor="middle" fill="#99f6e4" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ขอบเขตเรียบ ไม่ลุกลาม</text>
+
+              <rect x="506" y="128" width="368" height="260" rx="22" fill="#2e101c" stroke="#fb7185" stroke-width="2.5"/>
+              <g class="sv-pulse-fast" style="transform-origin:690px 224px">
+                <path d="M690 164 C718 156 742 178 746 208 C762 234 748 268 716 278 C684 290 648 278 638 244 C628 212 644 176 690 164 Z" fill="url(#mal-g)" stroke="#fecdd3" stroke-width="3" filter="url(#subtle-shadow)"/>
+                <circle cx="678" cy="212" r="12" fill="#fff" opacity="0.2"/>
               </g>
+              <text x="690" y="324" text-anchor="middle" fill="#ffe4e6" font-family="Anuphan,sans-serif" font-size="27" font-weight="700">ชนิดเนื้อร้าย (มะเร็ง)</text>
+              <text x="690" y="356" text-anchor="middle" fill="#fda4af" font-family="IBM Plex Sans Thai,sans-serif" font-size="18">ขอบเขตไม่เรียบ ลุกลามได้</text>
             </svg>
             <div class="cine-caption" style="--cap-dot:#fb7185"><span class="cine-caption-dot"></span>เนื้องอก 2 ชนิด</div>
           </div>
 
           <div class="ktv-scene" data-scene="c6_symptom">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#231814"/>
-              <path d="M0 320 Q 240 280, 480 200 Q 720 280, 960 320 L960 540 L0 540 Z" fill="#5c3926" opacity="0.72"/>
-              <circle class="sv-pulse-fast" cx="480" cy="240" r="88" fill="#fb7185" opacity="0.22"/>
-              <circle cx="480" cy="240" r="38" fill="#be123c" stroke="#fde68a" stroke-width="3"/>
-              <text class="sv-tag" x="480" y="392" text-anchor="middle" fill="#fffaf0" font-size="30">อาการเนื้องอก : มีก้อนเนื้อผิดปกติ</text>
-              <text class="sv-sub" x="480" y="432" text-anchor="middle" fill="#fed7aa" font-size="22">คลำแล้วแข็งกว่าเนื้อปกติ หรือรู้สึกเจ็บ</text>
+              <defs><linearGradient id="bg-s6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1410"/><stop offset="100%" stop-color="#2c1614"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-s6)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <g class="sv-pulse" style="transform-origin:480px 218px">
+                <circle cx="480" cy="218" r="110" fill="#fb923c" opacity="0.14"/>
+                <circle cx="480" cy="218" r="78" fill="none" stroke="#fdba74" stroke-width="2.5" stroke-dasharray="8 6"/>
+                <circle cx="480" cy="218" r="46" fill="#c2410c" stroke="#fed7aa" stroke-width="3.5" filter="url(#subtle-shadow)"/>
+              </g>
+              <text x="480" y="344" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="36" font-weight="700">อาการของเนื้องอก</text>
+              <text x="480" y="382" text-anchor="middle" fill="#fed7aa" font-family="IBM Plex Sans Thai,sans-serif" font-size="22">พบก้อนเนื้อผิดปกติ คลำแล้วแข็งกว่าเนื้อปกติ หรือรู้สึกเจ็บ</text>
             </svg>
             <div class="cine-caption" style="--cap-dot:#fb923c"><span class="cine-caption-dot"></span>อาการของเนื้องอก</div>
           </div>
 
           <div class="ktv-scene" data-scene="c6_causes">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#1b1c24"/>
-              <text class="sv-tag" x="480" y="84" text-anchor="middle" fill="#fde68a" font-size="28">ปัจจัยที่อาจทำให้เกิดเนื้องอก</text>
-              <g font-size="22" text-anchor="middle">
-                <rect x="86" y="138" width="246" height="106" rx="16" fill="#2c2432" stroke="#fb7185" stroke-width="2"/><text class="sv-tag" x="209" y="188" fill="#ffe4e6">สารเคมีเรื้อรัง</text><text class="sv-sub" x="209" y="218" fill="#fda4af" font-size="16">บุหรี่ · แอลกอฮอล์</text>
-                <rect x="357" y="138" width="246" height="106" rx="16" fill="#2c2432" stroke="#fbbf24" stroke-width="2"/><text class="sv-tag" x="480" y="198" fill="#fef3c7">อาหาร &amp; ยาบางชนิด</text>
-                <rect x="628" y="138" width="246" height="106" rx="16" fill="#2c2432" stroke="#2dd4bf" stroke-width="2"/><text class="sv-tag" x="751" y="198" fill="#ccfbf1">พันธุกรรม</text>
-                <rect x="86" y="276" width="246" height="106" rx="16" fill="#2c2432" stroke="#38bdf8" stroke-width="2"/><text class="sv-tag" x="209" y="336" fill="#e0f2fe">รังสีบางชนิด</text>
-                <rect x="357" y="276" width="246" height="106" rx="16" fill="#2c2432" stroke="#fb923c" stroke-width="2"/><text class="sv-tag" x="480" y="336" fill="#ffedd5">การอักเสบ &amp; ติดเชื้อ</text>
-                <rect x="628" y="276" width="246" height="106" rx="16" fill="#2c2432" stroke="#a78bfa" stroke-width="2"/><text class="sv-tag" x="751" y="336" fill="#ede9fe">ความเครียด</text>
+              <defs><linearGradient id="bg-c6c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#17142b"/><stop offset="100%" stop-color="#221728"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-c6c)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#e9d5ff" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">ปัจจัยที่อาจทำให้เกิดเนื้องอก</text>
+              <g font-family="Anuphan,sans-serif" text-anchor="middle">
+                <rect x="74" y="138" width="256" height="106" rx="18" fill="#2a1c3b" stroke="#fb7185" stroke-width="2.2"/><text x="202" y="186" fill="#fffaf0" font-size="24" font-weight="700">สารเคมีเรื้อรัง</text><text x="202" y="216" fill="#fda4af" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">ควันบุหรี่ · แอลกอฮอล์</text>
+                <rect x="352" y="138" width="256" height="106" rx="18" fill="#2a1c3b" stroke="#fbbf24" stroke-width="2.2"/><text x="480" y="186" fill="#fffaf0" font-size="24" font-weight="700">อาหารและยา</text><text x="480" y="216" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">บางชนิดที่กระตุ้นเซลล์</text>
+                <rect x="630" y="138" width="256" height="106" rx="18" fill="#2a1c3b" stroke="#38bdf8" stroke-width="2.2"/><text x="758" y="186" fill="#fffaf0" font-size="24" font-weight="700">พันธุกรรม</text><text x="758" y="216" fill="#bae6fd" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">ความผิดปกติที่ถ่ายทอดได้</text>
+                <rect x="74" y="268" width="256" height="106" rx="18" fill="#2a1c3b" stroke="#a78bfa" stroke-width="2.2"/><text x="202" y="316" fill="#fffaf0" font-size="24" font-weight="700">รังสีบางชนิด</text><text x="202" y="346" fill="#ddd6fe" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">การได้รับรังสีสะสม</text>
+                <rect x="352" y="268" width="256" height="106" rx="18" fill="#2a1c3b" stroke="#34d399" stroke-width="2.2"/><text x="480" y="316" fill="#fffaf0" font-size="24" font-weight="700">อักเสบ &amp; ติดเชื้อ</text><text x="480" y="346" fill="#a7f3d0" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">การอักเสบเรื้อรัง</text>
+                <rect x="630" y="268" width="256" height="106" rx="18" fill="#2a1c3b" stroke="#f472b6" stroke-width="2.2"/><text x="758" y="316" fill="#fffaf0" font-size="24" font-weight="700">ความเครียด</text><text x="758" y="346" fill="#fbcfe8" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">ส่งผลต่อสมดุลร่างกาย</text>
               </g>
             </svg>
             <div class="cine-caption" style="--cap-dot:#a78bfa"><span class="cine-caption-dot"></span>สาเหตุที่อาจเกี่ยวข้อง</div>
@@ -3970,46 +4144,54 @@
 
           <div class="ktv-scene" data-scene="c6_prevent">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <rect width="960" height="540" fill="#102520"/>
-              <text class="sv-tag" x="480" y="88" text-anchor="middle" fill="#6ee7b7" font-size="30">การป้องกันเนื้องอก (4 ข้อ)</text>
-              <g transform="translate(80,144)">
-                <rect width="380" height="128" rx="16" fill="#173830" stroke="#34d399" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#a7f3d0" font-size="24">1. เลี่ยงบุหรี่และควันบุหรี่</text>
-                <text class="sv-sub" x="28" y="90" fill="#d1fae5" font-size="18">ทั้งสูบเองและบริเวณที่มีควัน</text>
-              </g>
-              <g transform="translate(500,144)">
-                <rect width="380" height="128" rx="16" fill="#173830" stroke="#fbbf24" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fde68a" font-size="24">2. กินดี · คุมน้ำหนัก · ออกกำลัง</text>
-                <text class="sv-sub" x="28" y="90" fill="#fef3c7" font-size="18">เลี่ยงอาหารสำเร็จรูป &amp; แอลกอฮอล์</text>
-              </g>
-              <g transform="translate(80,300)">
-                <rect width="380" height="128" rx="16" fill="#173830" stroke="#fb923c" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#fdba74" font-size="24">3. เลี่ยงแดดจัด · ทากันแดด</text>
-                <text class="sv-sub" x="28" y="90" fill="#ffedd5" font-size="18">เลือกครีมกันแดดเหมาะกับผิว</text>
-              </g>
-              <g transform="translate(500,300)">
-                <rect width="380" height="128" rx="16" fill="#173830" stroke="#38bdf8" stroke-width="2"/>
-                <text class="sv-tag" x="28" y="54" fill="#bae6fd" font-size="24">4. ตรวจสุขภาพประจำปี</text>
-                <text class="sv-sub" x="28" y="90" fill="#e0f2fe" font-size="18">อย่างน้อยปีละ 1 ครั้ง</text>
+              <defs><linearGradient id="bg-p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b241d"/><stop offset="100%" stop-color="#0d1e2b"/></linearGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-p6)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <text x="480" y="92" text-anchor="middle" fill="#a7f3d0" font-family="Anuphan,sans-serif" font-size="33" font-weight="700">การป้องกันเนื้องอก</text>
+              <g font-family="Anuphan,sans-serif">
+                <rect x="74" y="132" width="390" height="112" rx="18" fill="#133329" stroke="#34d399" stroke-width="2.2"/>
+                <circle cx="118" cy="188" r="22" fill="#059669"/><path d="M108 188 L115 195 L129 180" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="156" y="182" fill="#fffaf0" font-size="23" font-weight="700">เลี่ยงบุหรี่และควันบุหรี่</text>
+                <text x="156" y="212" fill="#a7f3d0" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">ทั้งสูบเองและการสูดดมควัน</text>
+
+                <rect x="496" y="132" width="390" height="112" rx="18" fill="#133329" stroke="#2dd4bf" stroke-width="2.2"/>
+                <circle cx="540" cy="188" r="22" fill="#0d9488"/><path d="M530 188 L537 195 L551 180" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="578" y="182" fill="#fffaf0" font-size="23" font-weight="700">กินดี · คุมน้ำหนัก · ออกกำลังกาย</text>
+                <text x="578" y="212" fill="#99f6e4" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">เลี่ยงอาหารสำเร็จรูปและแอลกอฮอล์</text>
+
+                <rect x="74" y="268" width="390" height="112" rx="18" fill="#2c210e" stroke="#fbbf24" stroke-width="2.2"/>
+                <circle cx="118" cy="324" r="22" fill="#d97706"/><path d="M108 324 L115 331 L129 316" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="156" y="318" fill="#fffaf0" font-size="23" font-weight="700">เลี่ยงแดดจัด · ทากันแดด</text>
+                <text x="156" y="348" fill="#fde68a" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">เลือกที่เหมาะกับสภาพผิวของตนเอง</text>
+
+                <rect x="496" y="268" width="390" height="112" rx="18" fill="#12283a" stroke="#38bdf8" stroke-width="2.2"/>
+                <circle cx="540" cy="324" r="22" fill="#0284c7"/><path d="M530 324 L537 331 L551 316" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="578" y="318" fill="#fffaf0" font-size="23" font-weight="700">ตรวจสุขภาพประจำปี</text>
+                <text x="578" y="348" fill="#bae6fd" font-family="IBM Plex Sans Thai,sans-serif" font-size="17">อย่างสม่ำเสมอ อย่างน้อยปีละ 1 ครั้ง</text>
               </g>
             </svg>
-            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>ป้องกันเนื้องอก 4 ข้อ</div>
+            <div class="cine-caption" style="--cap-dot:#34d399"><span class="cine-caption-dot"></span>การป้องกันเนื้องอก</div>
           </div>
 
           <div class="ktv-scene" data-scene="c6_thanks">
             <svg class="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
-              <defs><radialGradient id="rg-bye" cx="50%" cy="50%" r="58%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/><stop offset="100%" stop-color="#17110d" stop-opacity="1"/></radialGradient></defs>
-              <rect width="960" height="540" fill="url(#rg-bye)"/>
-              <circle class="sv-pulse" cx="480" cy="270" r="145" fill="none" stroke="#fde68a" stroke-width="2" opacity="0.35"/>
+              <defs><radialGradient id="bg-thx" cx="50%" cy="44%" r="60%"><stop offset="0%" stop-color="#3f2710"/><stop offset="65%" stop-color="#1c120d"/><stop offset="100%" stop-color="#0d0907"/></radialGradient></defs>
+              <rect width="960" height="540" fill="url(#bg-thx)"/>
+              <rect width="960" height="540" fill="url(#doc-grid)"/>
+              <circle cx="480" cy="216" r="185" fill="#f59e0b" opacity="0.10" class="sv-pulse"/>
+              <text x="480" y="218" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="68" font-weight="700" filter="url(#subtle-shadow)">ขอบคุณครับ</text>
+              <rect x="330" y="248" width="300" height="3.5" rx="2" fill="#f59e0b"/>
+              <text x="480" y="294" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="29" font-weight="600">โรคมะเร็งและเนื้องอกทุกชนิด</text>
+              <text x="480" y="334" text-anchor="middle" fill="#d6c5b3" font-family="IBM Plex Sans Thai,sans-serif" font-size="20">จบการนำเสนอ · สุขศึกษา · การสร้างเสริมสุขภาพ</text>
             </svg>
             <div class="cine-caption" style="--cap-dot:#fde68a"><span class="cine-caption-dot"></span>ขอขอบคุณครับ</div>
           </div>
 
-          <canvas id="cine-fx-canvas" width="960" height="540" aria-hidden="true"></canvas>
+          <canvas id="cine-fx-canvas" width="640" height="360"></canvas>
           <div id="cine-mg-layer" aria-hidden="true"></div>
         </div>
 
-            <!-- Bottom KTV Karaoke Subtitle Strip -->
+        <!-- Bottom KTV Karaoke Subtitle Strip --><!-- Bottom KTV Karaoke Subtitle Strip -->
             <div id="ktv-sub-bar" title="คลิกเพื่อเล่น / พักคาราโอเกะ">
               <div id="ktv-sub-active-wrap">
                 <span id="ktv-sub-active">โรคมะเร็งและเนื้องอกทุกชนิด</span>
@@ -5429,93 +5611,93 @@
     const CLIPS = [
       {
         seatIdx: 0, num: '01', accent: '#c2410c',
-        title: '๑.๔ โรคมะเร็งและเนื้องอก / ความหมาย',
+        title: 'โรคมะเร็ง / ความหมายและชนิดที่พบบ่อย',
         phrases: [
-          { text: 'หัวข้อ ๑.๔ โรคมะเร็งและเนื้องอกทุกชนิด', ms: 2250, pause: 240, scene: 'c1_intro' },
-          { text: 'มะเร็ง คือ กลุ่มโรคที่เกิดจากเซลล์ของร่างกาย', ms: 2350, pause: 160, scene: 'c1_dna' },
+          { text: 'โรคมะเร็งและเนื้องอกทุกชนิดครับ', ms: 2050, pause: 220, scene: 'c1_intro' },
+          { text: 'มะเร็ง คือ กลุ่มโรคที่เกิดจากเซลล์ของร่างกาย', ms: 2300, pause: 160, scene: 'c1_dna' },
           { text: 'มีความผิดปกติที่ดีเอ็นเอ หรือสารพันธุกรรม', ms: 2200, pause: 200, scene: 'c1_dna' },
-          { text: 'ส่งผลให้เซลล์เจริญเติบโตและแบ่งตัวรวดเร็วกว่าปกติ', ms: 2550, pause: 200, scene: 'c1_divide' },
-          { text: 'จึงอาจเกิดก้อนเนื้อผิดปกติขึ้นมา', ms: 1850, pause: 180, scene: 'c1_divide' },
-          { text: 'และในที่สุดเซลล์ในก้อนเนื้อจะตายเพราะขาดเลือดไปเลี้ยง', ms: 2650, pause: 260, scene: 'c1_divide' },
-          { text: 'มะเร็งที่พบบ่อยในคนไทย', ms: 1550, pause: 180, scene: 'c1_common' },
-          { text: 'เพศหญิง ได้แก่ มะเร็งปากมดลูก และมะเร็งเต้านม', ms: 2450, pause: 200, scene: 'c1_common' },
-          { text: 'เพศชาย ได้แก่ มะเร็งตับ และมะเร็งปอดครับ', ms: 2250, pause: 260, scene: 'c1_common' },
+          { text: 'ทำให้เซลล์เติบโตและแบ่งตัวเร็วกว่าปกติ', ms: 2300, pause: 180, scene: 'c1_divide' },
+          { text: 'จนกลายเป็นก้อนเนื้อผิดปกติขึ้นมา', ms: 1950, pause: 180, scene: 'c1_divide' },
+          { text: 'แล้วเซลล์ในก้อนเนื้อจะค่อย ๆ ตายเพราะขาดเลือดเลี้ยง', ms: 2550, pause: 260, scene: 'c1_divide' },
+          { text: 'มะเร็งที่พบบ่อยในคนไทย ได้แก่', ms: 1800, pause: 180, scene: 'c1_common' },
+          { text: 'ผู้หญิงคือ มะเร็งปากมดลูก และมะเร็งเต้านม', ms: 2400, pause: 200, scene: 'c1_common' },
+          { text: 'ส่วนผู้ชายคือ มะเร็งตับ และมะเร็งปอดครับ', ms: 2250, pause: 260, scene: 'c1_common' },
         ],
       },
       {
         seatIdx: 1, num: '02', accent: '#be123c',
-        title: '+ อาการ (สัญญาณอันตราย ๘ ประการ)',
+        title: 'อาการ / สัญญาณอันตราย 8 ประการ',
         phrases: [
-          { text: 'ต่อมาเป็นอาการของโรคมะเร็งครับ', ms: 1850, pause: 220, scene: 'c2_early' },
-          { text: 'ช่วงแรกที่เซลล์มะเร็งยังน้อย จะไม่มีอาการใดเลย', ms: 2450, pause: 240, scene: 'c2_early' },
-          { text: 'แต่มีสัญญาณอันตราย 8 ประการ ได้แก่', ms: 2050, pause: 200, scene: 'c2_warn_a' },
-          { text: '1. ขับถ่ายเปลี่ยนไป เช่น ถ่ายสีดำ หรือปัสสาวะเป็นเลือด', ms: 2650, pause: 180, scene: 'c2_warn_a' },
-          { text: '2. กลืนอาหารลำบาก หรือเสียดแน่นท้องนาน', ms: 2200, pause: 180, scene: 'c2_warn_a' },
-          { text: '3. เสียงแหบ และไอเรื้อรัง', ms: 1650, pause: 180, scene: 'c2_warn_a' },
-          { text: '4. มีเลือดหรือตกขาวผิดปกติ เช่น มีกลิ่นเหม็น', ms: 2350, pause: 200, scene: 'c2_warn_a' },
-          { text: '5. แผลรักษาแล้วไม่หาย  6. หูดหรือไฝเปลี่ยนไป', ms: 2450, pause: 180, scene: 'c2_warn_b' },
-          { text: '7. มีก้อนที่เต้านมหรือส่วนต่าง ๆ ของร่างกาย', ms: 2250, pause: 180, scene: 'c2_warn_b' },
-          { text: '8. หูอื้อ หรือมีเลือดกำเดาไหล', ms: 1800, pause: 220, scene: 'c2_warn_b' },
-          { text: 'รวมถึงอ่อนเพลีย เบื่ออาหาร น้ำหนักลด ทรุดโทรม', ms: 2350, pause: 200, scene: 'c2_general' },
-          { text: 'และระยะลุกลามจะมีความเจ็บปวดที่ทุกข์ทรมานครับ', ms: 2400, pause: 260, scene: 'c2_late' },
+          { text: 'ต่อมาเป็นอาการของโรคมะเร็งครับ', ms: 1900, pause: 220, scene: 'c2_early' },
+          { text: 'ช่วงแรกที่เซลล์มะเร็งยังน้อย จะไม่มีอาการเลย', ms: 2350, pause: 240, scene: 'c2_early' },
+          { text: 'แต่จะมีสัญญาณอันตราย 8 อย่างที่ควรสังเกต ได้แก่', ms: 2350, pause: 200, scene: 'c2_warn_a' },
+          { text: 'ขับถ่ายเปลี่ยนไป เช่น ถ่ายสีดำ หรือปัสสาวะเป็นเลือด', ms: 2600, pause: 180, scene: 'c2_warn_a' },
+          { text: 'กลืนอาหารลำบาก หรือเสียดแน่นท้องนาน', ms: 2200, pause: 180, scene: 'c2_warn_a' },
+          { text: 'เสียงแหบ และไอเรื้อรัง', ms: 1700, pause: 180, scene: 'c2_warn_a' },
+          { text: 'มีเลือดหรือตกขาวผิดปกติ เช่น มีกลิ่นเหม็น', ms: 2350, pause: 200, scene: 'c2_warn_a' },
+          { text: 'แผลรักษาแล้วไม่หาย และหูดหรือไฝเปลี่ยนไป', ms: 2350, pause: 180, scene: 'c2_warn_b' },
+          { text: 'มีก้อนที่เต้านม หรือส่วนต่าง ๆ ของร่างกาย', ms: 2250, pause: 180, scene: 'c2_warn_b' },
+          { text: 'รวมถึงหูอื้อ หรือมีเลือดกำเดาไหล', ms: 1950, pause: 220, scene: 'c2_warn_b' },
+          { text: 'อาการทั่วไปจะอ่อนเพลีย เบื่ออาหาร น้ำหนักลด ทรุดโทรม', ms: 2600, pause: 200, scene: 'c2_general' },
+          { text: 'และถ้าลุกลามมากจะเจ็บปวดทรมานครับ', ms: 2200, pause: 260, scene: 'c2_late' },
         ],
       },
       {
         seatIdx: 2, num: '03', accent: '#d97706',
-        title: '+ สาเหตุ (ภายนอกและภายใน)',
+        title: 'สาเหตุและปัจจัยเสี่ยง',
         phrases: [
-          { text: 'สาเหตุและปัจจัยเสี่ยง แบ่งเป็น 2 ประเภทครับ', ms: 2200, pause: 220, scene: 'c3_intro' },
-          { text: 'ประเภทแรก เกิดจากสิ่งแวดล้อมภายนอกร่างกาย', ms: 2250, pause: 200, scene: 'c3_intro' },
+          { text: 'สาเหตุและปัจจัยเสี่ยง แบ่งได้เป็น 2 ด้านครับ', ms: 2150, pause: 220, scene: 'c3_intro' },
+          { text: 'ด้านแรก มาจากสิ่งแวดล้อมภายนอกร่างกาย', ms: 2150, pause: 200, scene: 'c3_intro' },
           { text: 'เช่น สารพิษเชื้อรา อะฟลาทอกซิน (Aflatoxin)', ms: 2200, pause: 160, scene: 'c3_food' },
-          { text: 'สารจากปิ้งย่าง ไฮโดรคาร์บอน สีย้อมผ้า และไนโตรซามีน', ms: 2650, pause: 200, scene: 'c3_food' },
+          { text: 'สารไฮโดรคาร์บอนจากปิ้งย่าง สีย้อมผ้า และไนโตรซามีน', ms: 2650, pause: 200, scene: 'c3_food' },
           { text: 'รังสีเอกซเรย์ และรังสีอัลตราไวโอเลตจากแสงแดด', ms: 2350, pause: 200, scene: 'c3_radiation' },
-          { text: 'เชื้อไวรัสตับอักเสบบี ไวรัส HPV และพยาธิใบไม้ในตับ', ms: 2550, pause: 200, scene: 'c3_virus' },
+          { text: 'ไวรัสตับอักเสบบี ไวรัส HPV และพยาธิใบไม้ในตับ', ms: 2500, pause: 200, scene: 'c3_virus' },
           { text: 'รวมถึงพฤติกรรมอย่าง การสูบบุหรี่ และดื่มแอลกอฮอล์', ms: 2450, pause: 240, scene: 'c3_habit' },
-          { text: 'ประเภทที่สอง เกิดจากความผิดปกติภายในร่างกาย', ms: 2250, pause: 180, scene: 'c3_internal' },
+          { text: 'ส่วนอีกด้าน คือความผิดปกติภายในร่างกายซึ่งพบน้อยกว่า', ms: 2550, pause: 180, scene: 'c3_internal' },
           { text: 'เช่น มะเร็งเม็ดเลือดขาวตั้งแต่กำเนิด ภูมิคุ้มกันบกพร่อง', ms: 2550, pause: 160, scene: 'c3_internal' },
           { text: 'และภาวะขาดวิตามินเอ กับวิตามินซีครับ', ms: 2000, pause: 260, scene: 'c3_internal' },
         ],
       },
       {
         seatIdx: 3, num: '04', accent: '#0f766e',
-        title: '+ การป้องกันมะเร็ง (ข้อ ๑–๗)',
+        title: 'การป้องกัน / อาหารและพฤติกรรมเสี่ยง',
         phrases: [
-          { text: 'มาดูวิธีป้องกันโรคมะเร็ง ข้อ 1 ถึง 7 ครับ', ms: 2200, pause: 220, scene: 'c4_intro' },
-          { text: 'ข้อ 1 ไม่กินอาหารที่มีราขึ้น ป้องกันมะเร็งตับ', ms: 2350, pause: 180, scene: 'c4_diet_avoid' },
-          { text: 'ข้อ 2 ลดอาหารไขมัน ลดเสี่ยงเต้านม ลำไส้ใหญ่ ต่อมลูกหมาก', ms: 2700, pause: 180, scene: 'c4_diet_avoid' },
-          { text: 'ข้อ 3 ลดอาหารดอง เค็ม ปิ้งย่าง รมควัน และไนเตรต-ไนไตรต์', ms: 2750, pause: 180, scene: 'c4_diet_avoid' },
-          { text: 'ข้อ 4 ไม่กินของสุก ๆ ดิบ ๆ อย่างก้อยปลา ปลาจ่อม', ms: 2400, pause: 200, scene: 'c4_diet_avoid' },
-          { text: 'ข้อ 5 หยุดหรือลดสูบบุหรี่ และการเคี้ยวยาสูบ', ms: 2250, pause: 180, scene: 'c4_smoke_alc' },
-          { text: 'ข้อ 6 ลดการดื่มแอลกอฮอล์ เพื่อลดเสี่ยงมะเร็งตับ', ms: 2350, pause: 180, scene: 'c4_smoke_alc' },
-          { text: 'และข้อ 7 ไม่ควรอยู่กลางแสงแดดจัดนานเกินไปครับ', ms: 2350, pause: 260, scene: 'c4_sun' },
+          { text: 'ต่อมาเป็นวิธีป้องกันโรคมะเร็งครับ', ms: 1950, pause: 220, scene: 'c4_intro' },
+          { text: 'เริ่มจากเลี่ยงอาหารที่มีราขึ้น เพื่อป้องกันมะเร็งตับ', ms: 2450, pause: 180, scene: 'c4_diet_avoid' },
+          { text: 'ลดอาหารไขมัน ช่วยลดเสี่ยงเต้านม ลำไส้ใหญ่ ต่อมลูกหมาก', ms: 2650, pause: 180, scene: 'c4_diet_avoid' },
+          { text: 'ลดของดอง เค็ม ปิ้งย่าง รมควัน และไนเตรต-ไนไตรต์', ms: 2500, pause: 180, scene: 'c4_diet_avoid' },
+          { text: 'และไม่กินอาหารสุก ๆ ดิบ ๆ อย่างก้อยปลา ปลาจ่อม', ms: 2400, pause: 200, scene: 'c4_diet_avoid' },
+          { text: 'หยุดหรือลดการสูบบุหรี่ และการเคี้ยวยาสูบ', ms: 2250, pause: 180, scene: 'c4_smoke_alc' },
+          { text: 'ลดการดื่มแอลกอฮอล์ เพื่อลดเสี่ยงมะเร็งตับ', ms: 2300, pause: 180, scene: 'c4_smoke_alc' },
+          { text: 'และไม่ควรอยู่กลางแสงแดดจัดนานเกินไปครับ', ms: 2200, pause: 260, scene: 'c4_sun' },
         ],
       },
       {
         seatIdx: 4, num: '05', accent: '#15803d',
-        title: '+ การป้องกันมะเร็ง (ข้อ ๘–๑๔)',
+        title: 'การป้องกัน / โภชนาการและตรวจสุขภาพ',
         phrases: [
-          { text: 'ต่อกันที่วิธีป้องกัน ข้อ 8 ถึง 14 ครับ', ms: 2100, pause: 220, scene: 'c5_crucifer' },
-          { text: 'ข้อ 8 กินผักตระกูลกะหล่ำ เช่น กะหล่ำปลี คะน้า บรอกโคลี', ms: 2650, pause: 180, scene: 'c5_crucifer' },
-          { text: 'ข้อ 9 กินอาหารกากใยมาก เช่น ผัก ผลไม้ ข้าวโพด ธัญพืช', ms: 2600, pause: 200, scene: 'c5_crucifer' },
-          { text: 'ข้อ 10 กินผักผลไม้สีเขียว-เหลือง ที่มีเบตาแคโรทีนและวิตามินเอ', ms: 2750, pause: 180, scene: 'c5_vitamins' },
-          { text: 'ข้อ 11 กินผักผลไม้ที่มีวิตามินบีสูง', ms: 2000, pause: 200, scene: 'c5_vitamins' },
-          { text: 'ข้อ 12 เพศหญิงตรวจเต้านมทุกวัน และตรวจปากมดลูกปีละ 1 ครั้ง', ms: 2800, pause: 200, scene: 'c5_screen' },
-          { text: 'ข้อ 13 ควบคุมน้ำหนักตัว ป้องกันโรคอ้วน', ms: 2100, pause: 180, scene: 'c5_fitness' },
-          { text: 'และข้อ 14 ออกกำลังกาย ลดอาหารพลังงานสูงครับ', ms: 2350, pause: 260, scene: 'c5_fitness' },
+          { text: 'ด้านการดูแลตัวเองและโภชนาการป้องกันมะเร็งครับ', ms: 2300, pause: 220, scene: 'c5_crucifer' },
+          { text: 'ควรกินผักตระกูลกะหล่ำ เช่น กะหล่ำปลี คะน้า บรอกโคลี', ms: 2600, pause: 180, scene: 'c5_crucifer' },
+          { text: 'กินอาหารกากใยสูง อย่างผัก ผลไม้ ข้าวโพด ธัญพืช', ms: 2550, pause: 200, scene: 'c5_crucifer' },
+          { text: 'กินผักผลไม้สีเขียว-เหลือง ที่มีเบตาแคโรทีนและวิตามินเอ', ms: 2700, pause: 180, scene: 'c5_vitamins' },
+          { text: 'รวมถึงผักผลไม้ที่มีวิตามินบีสูง', ms: 1950, pause: 200, scene: 'c5_vitamins' },
+          { text: 'ผู้หญิงควรตรวจเต้านมทุกวัน และตรวจปากมดลูกปีละครั้ง', ms: 2700, pause: 200, scene: 'c5_screen' },
+          { text: 'ควบคุมน้ำหนักตัว ไม่ให้เป็นโรคอ้วน', ms: 2050, pause: 180, scene: 'c5_fitness' },
+          { text: 'และหมั่นออกกำลังกาย ลดอาหารพลังงานสูงครับ', ms: 2250, pause: 260, scene: 'c5_fitness' },
         ],
       },
       {
         seatIdx: 5, num: '06', accent: '#475569',
-        title: 'เนื้องอก / อาการ · สาเหตุ · ป้องกัน',
+        title: 'เนื้องอก / อาการ สาเหตุ และป้องกัน',
         phrases: [
-          { text: 'หัวข้อสุดท้ายคือ เนื้องอก ครับ', ms: 1850, pause: 200, scene: 'c6_types' },
+          { text: 'เรื่องสุดท้ายคือ เนื้องอก ครับ', ms: 1800, pause: 200, scene: 'c6_types' },
           { text: 'เนื้องอกคือก้อนเนื้อผิดปกติจากการแบ่งเซลล์เพิ่มปริมาณ', ms: 2550, pause: 180, scene: 'c6_types' },
           { text: 'แบ่งเป็น 2 ชนิด คือ ไม่ร้ายแรง กับเนื้อร้ายหรือมะเร็ง', ms: 2600, pause: 220, scene: 'c6_types' },
-          { text: 'อาการคือมีก้อนเนื้อ คลำจะแข็งกว่าปกติ หรือรู้สึกเจ็บ', ms: 2500, pause: 200, scene: 'c6_symptom' },
-          { text: 'สาเหตุอาจเกิดจากสารเคมี อาหาร ยา พันธุกรรม รังสี หรือเครียด', ms: 2800, pause: 220, scene: 'c6_causes' },
-          { text: 'วิธีป้องกันมี 4 ข้อ คือ เลี่ยงบุหรี่และควันบุหรี่', ms: 2350, pause: 160, scene: 'c6_prevent' },
-          { text: 'กินอาหารมีประโยชน์ คุมน้ำหนัก ออกกำลังกายสม่ำเสมอ', ms: 2550, pause: 160, scene: 'c6_prevent' },
-          { text: 'เลี่ยงแดดจัด ทากันแดด และตรวจสุขภาพปีละ 1 ครั้ง', ms: 2450, pause: 240, scene: 'c6_prevent' },
+          { text: 'อาการคือมีก้อนเนื้อ คลำแล้วแข็งกว่าปกติ หรือรู้สึกเจ็บ', ms: 2500, pause: 200, scene: 'c6_symptom' },
+          { text: 'สาเหตุอาจมาจากสารเคมี อาหาร ยา พันธุกรรม รังสี หรือเครียด', ms: 2800, pause: 220, scene: 'c6_causes' },
+          { text: 'ป้องกันได้โดยเลี่ยงบุหรี่และควันบุหรี่', ms: 2150, pause: 160, scene: 'c6_prevent' },
+          { text: 'กินอาหารมีประโยชน์ คุมน้ำหนัก และออกกำลังกายสม่ำเสมอ', ms: 2600, pause: 160, scene: 'c6_prevent' },
+          { text: 'เลี่ยงแดดจัด ทากันแดด และตรวจสุขภาพประจำปีละครั้ง', ms: 2500, pause: 240, scene: 'c6_prevent' },
           { text: 'กลุ่มของเราก็ขอจบการนำเสนอเพียงเท่านี้', ms: 2300, pause: 200, scene: 'c6_thanks' },
           { text: 'ขอบคุณครับ', ms: 1500, pause: 400, scene: 'c6_thanks' },
         ],
@@ -5528,18 +5710,18 @@
 
     // Hero photograph scene IDs reused directly as crisp 16:9 Netflix-style poster covers (zero duplicate bytes!)
     const CLIP_COVER_SVGS = [
-      // 01: Cancer intro (dividing cells)
-      `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#2a1516"/><circle cx="105" cy="45" r="28" fill="#be123c" opacity="0.45"/><circle cx="105" cy="45" r="16" fill="#e11d48" stroke="#fda4af" stroke-width="2"/><circle cx="80" cy="28" r="7" fill="#fbbf24" opacity="0.8"/><circle cx="128" cy="64" r="6" fill="#2dd4bf" opacity="0.8"/><text x="14" y="42" fill="#fde68a" font-family="sans-serif" font-size="11" font-weight="700">๑.๔</text><text x="14" y="56" fill="#fffaf0" font-family="sans-serif" font-size="13" font-weight="700">มะเร็ง</text></svg>`,
-      // 02: 8 warning signs
-      `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#261312"/><rect x="18" y="16" width="52" height="24" rx="5" fill="#471d1b" stroke="#fb923c"/><rect x="90" y="16" width="52" height="24" rx="5" fill="#471d1b" stroke="#fbbf24"/><rect x="18" y="50" width="52" height="24" rx="5" fill="#471d1b" stroke="#fb7185"/><rect x="90" y="50" width="52" height="24" rx="5" fill="#471d1b" stroke="#a78bfa"/><circle cx="80" cy="45" r="13.5" fill="#be123c" stroke="#fde68a" stroke-width="2"/><text x="80" y="50.5" text-anchor="middle" fill="#fffaf0" font-family="sans-serif" font-size="15" font-weight="800">8</text></svg>`,
-      // 03: Causes (DNA/virus/UV)
-      `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#241911"/><circle cx="48" cy="45" r="20" fill="#f59e0b" opacity="0.78"/><circle cx="112" cy="45" r="20" fill="#0d9488" opacity="0.65" stroke="#5eead4" stroke-width="2"/><path d="M12 68 Q 52 38, 92 68 T 152 68" fill="none" stroke="#fb7185" stroke-width="2.5"/></svg>`,
-      // 04: Prevention 1-7 (shield)
-      `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#0f241f"/><path d="M80 14 L108 26 L108 48 C108 65 95 75 80 80 C65 75 52 65 52 48 L52 26 Z" fill="#0f766e" stroke="#5eead4" stroke-width="2.5"/><path d="M70 46 L77 53 L92 36" fill="none" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      // 05: Prevention 8-14 (green veggies + vitamin)
-      `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#10281d"/><circle cx="56" cy="42" r="20" fill="#16a34a"/><circle cx="72" cy="36" r="14" fill="#4ade80"/><circle cx="114" cy="44" r="18" fill="#f59e0b" opacity="0.9"/><text x="114" y="49" text-anchor="middle" fill="#1c1917" font-family="sans-serif" font-size="13" font-weight="800">A·B</text></svg>`,
-      // 06: Tumors (benign vs malignant)
-      `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#181c24"/><circle cx="52" cy="45" r="20" fill="#14b8a6" stroke="#99f6e4" stroke-width="2"/><path d="M98 28 C110 18 124 26 128 38 C136 52 126 64 114 68 C98 72 88 60 88 46 C86 36 90 32 98 28 Z" fill="#e11d48" stroke="#fda4af" stroke-width="2"/></svg>`,
+      // 01: Cancer meaning & glowing dividing cell + DNA
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cv1" cx="72%" cy="46%" r="65%"><stop offset="0%" stop-color="#881337"/><stop offset="55%" stop-color="#281018"/><stop offset="100%" stop-color="#0f151c"/></radialGradient><radialGradient id="cv1c" cx="38%" cy="34%" r="65%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></radialGradient></defs><rect width="320" height="180" fill="url(#cv1)"/><circle cx="228" cy="88" r="64" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 6"/><circle cx="228" cy="88" r="42" fill="url(#cv1c)" stroke="#fecdd3" stroke-width="2"/><ellipse cx="222" cy="85" rx="16" ry="13" fill="#881337" stroke="#fda4af" stroke-width="1.2"/><circle cx="176" cy="52" r="10" fill="#2dd4bf" opacity="0.88"/><circle cx="278" cy="128" r="9" fill="#fbbf24" opacity="0.82"/><path d="M18 142 Q 60 112, 102 142 T 186 142" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2.5"/><text x="26" y="76" fill="#fcd34d" font-family="Anuphan,sans-serif" font-size="14" font-weight="600">ความหมาย</text><text x="26" y="106" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="28" font-weight="700">โรคมะเร็ง</text></svg>`,
+      // 02: 8 Danger Signs poster
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b1214"/><stop offset="100%" stop-color="#180d12"/></linearGradient></defs><rect width="320" height="180" fill="url(#cv2)"/><rect x="34" y="28" width="110" height="52" rx="10" fill="#3f1a1a" stroke="#fb923c" stroke-width="2"/><rect x="176" y="28" width="110" height="52" rx="10" fill="#3f1a1a" stroke="#fbbf24" stroke-width="2"/><rect x="34" y="100" width="110" height="52" rx="10" fill="#3f1a1a" stroke="#fb7185" stroke-width="2"/><rect x="176" y="100" width="110" height="52" rx="10" fill="#3f1a1a" stroke="#c084fc" stroke-width="2"/><g fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="13" font-weight="600" text-anchor="middle"><text x="89" y="59">ขับถ่าย·ปัสสาวะ</text><text x="231" y="59">กลืนลำบาก</text><text x="89" y="131">เสียงแหบ·ไอ</text><text x="231" y="131">ก้อน·แผลเรื้อรัง</text></g><circle cx="160" cy="90" r="28" fill="#be123c" stroke="#fde68a" stroke-width="3"/><text x="160" y="100" text-anchor="middle" fill="#fffaf0" font-family="Anuphan,sans-serif" font-size="30" font-weight="700">8</text></svg>`,
+      // 03: Causes (UV + Virus + Smoke + DNA)
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cv3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c190b"/><stop offset="55%" stop-color="#1d131a"/><stop offset="100%" stop-color="#0d1e2a"/></linearGradient></defs><rect width="320" height="180" fill="url(#cv3)"/><circle cx="84" cy="78" r="32" fill="#f59e0b" opacity="0.22"/><circle cx="84" cy="78" r="18" fill="#fbbf24"/><circle cx="168" cy="68" r="20" fill="#be185d" stroke="#f9a8d4" stroke-width="2"/><text x="168" y="73" text-anchor="middle" fill="#fff" font-family="Anuphan,sans-serif" font-size="11" font-weight="700">HPV</text><circle cx="242" cy="84" r="22" fill="#0d9488" stroke="#99f6e4" stroke-width="2"/><path d="M228 84 Q242 68 256 84 T284 84" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 132 Q 92 100, 164 132 T 308 132" fill="none" stroke="#fb7185" stroke-width="3.5"/><path d="M20 132 Q 92 164, 164 132 T 308 132" fill="none" stroke="#38bdf8" stroke-width="3.5"/><text x="160" y="160" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="15" font-weight="700">ปัจจัยภายนอก &amp; ภายใน</text></svg>`,
+      // 04: Prevention Shield + Avoid risks
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cv4" cx="50%" cy="46%" r="65%"><stop offset="0%" stop-color="#0f4739"/><stop offset="100%" stop-color="#091519"/></radialGradient></defs><rect width="320" height="180" fill="url(#cv4)"/><circle cx="160" cy="86" r="64" fill="#10b981" opacity="0.14"/><path d="M160 22 L212 44 L212 86 C212 122 186 144 160 156 C134 144 108 122 108 86 L108 44 Z" fill="#0f766e" stroke="#6ee7b7" stroke-width="4"/><path d="M136 88 L153 105 L186 68" fill="none" stroke="#d1fae5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="64" r="18" fill="#4c0519" stroke="#fb7185" stroke-width="2.5"/><line x1="50" y1="76" x2="74" y2="52" stroke="#fb7185" stroke-width="3"/><circle cx="258" cy="64" r="18" fill="#451a03" stroke="#fbbf24" stroke-width="2.5"/><line x1="246" y1="76" x2="270" y2="52" stroke="#fb7185" stroke-width="3"/><text x="62" y="102" text-anchor="middle" fill="#fecdd3" font-family="Anuphan,sans-serif" font-size="11" font-weight="600">งดบุหรี่</text><text x="258" y="102" text-anchor="middle" fill="#fde68a" font-family="Anuphan,sans-serif" font-size="11" font-weight="600">ลดเสี่ยง</text></svg>`,
+      // 05: Nutrition (Broccoli + Vitamins A/B + Annual check)
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cv5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b2e1b"/><stop offset="100%" stop-color="#172814"/></linearGradient></defs><rect width="320" height="180" fill="url(#cv5)"/><rect x="86" y="96" width="18" height="36" rx="6" fill="#86efac"/><circle cx="72" cy="82" r="22" fill="#16a34a"/><circle cx="96" cy="68" r="26" fill="#22c55e"/><circle cx="122" cy="84" r="20" fill="#15803d"/><circle cx="204" cy="74" r="28" fill="#d97706" stroke="#fde68a" stroke-width="3"/><text x="204" y="83" text-anchor="middle" fill="#fff" font-family="Anuphan,sans-serif" font-size="24" font-weight="700">A</text><circle cx="256" cy="108" r="24" fill="#059669" stroke="#a7f3d0" stroke-width="3"/><text x="256" y="116" text-anchor="middle" fill="#fff" font-family="Anuphan,sans-serif" font-size="20" font-weight="700">B</text><text x="160" y="160" text-anchor="middle" fill="#bbf7d0" font-family="Anuphan,sans-serif" font-size="15" font-weight="700">ผัก · วิตามิน · ตรวจสุขภาพ</text></svg>`,
+      // 06: Benign vs Malignant Tumor split poster
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cv6" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0b2727"/><stop offset="50%" stop-color="#151822"/><stop offset="100%" stop-color="#300e1c"/></linearGradient></defs><rect width="320" height="180" fill="url(#cv6)"/><line x1="160" y1="24" x2="160" y2="156" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="88" cy="82" r="38" fill="#0d9488" stroke="#99f6e4" stroke-width="3"/><circle cx="76" cy="70" r="10" fill="#fff" opacity="0.25"/><path d="M232 42 C254 36 272 52 276 74 C288 94 276 118 252 124 C228 134 202 122 194 98 C186 74 198 50 232 42 Z" fill="#e11d48" stroke="#fecdd3" stroke-width="3"/><text x="88" y="150" text-anchor="middle" fill="#99f6e4" font-family="Anuphan,sans-serif" font-size="14" font-weight="700">ไม่ร้ายแรง</text><text x="232" y="150" text-anchor="middle" fill="#fda4af" font-family="Anuphan,sans-serif" font-size="14" font-weight="700">เนื้อร้าย (มะเร็ง)</text></svg>`,
     ];
 
     // Build 6 clickable Netflix-style poster cards inside #tv-menu-overlay
@@ -5793,43 +5975,39 @@
           ${i >= 8 ? pill('ชาย: ตับ · ปอด', '#38bdf8', 'is-teal', 120) : ''}
         </div>`;
       } else if (id === 'c2_warn_a') {
-        const idxMap = { 3: '2.1 ขับถ่ายเปลี่ยนไป', 4: '2.2 กลืนลำบาก/แน่นท้อง', 5: '2.3 เสียงแหบ/ไอเรื้อรัง', 6: '2.4 เลือด/ตกขาวผิดปกติ' };
-        if (idxMap[i]) html = `<div class="mg-stack mg-br">${pill(idxMap[i], '#fb923c', 'is-alert')}</div>`;
+        const map = { 3: 'ขับถ่ายเปลี่ยนไป', 4: 'กลืนลำบาก · แน่นท้อง', 5: 'เสียงแหบ · ไอเรื้อรัง', 6: 'เลือดหรือตกขาวผิดปกติ' };
+        if (map[i]) html = `<div class="mg-stack mg-br">${pill(map[i], '#fb923c', 'is-alert')}</div>`;
       } else if (id === 'c2_warn_b') {
-        const idxMap = { 7: '2.5 แผลไม่หาย · 2.6 หูด/ไฝเปลี่ยน', 8: '2.7 มีก้อนที่เต้านม/ร่างกาย', 9: '2.8 หูอื้อ/เลือดกำเดาไหล' };
-        if (idxMap[i]) html = `<div class="mg-stack mg-br">${pill(idxMap[i], '#fb7185', 'is-alert')}</div>`;
+        const map = { 7: 'แผลไม่หาย · ไฝเปลี่ยนไป', 8: 'มีก้อนที่เต้านมหรือร่างกาย', 9: 'หูอื้อ · เลือดกำเดาไหล' };
+        if (map[i]) html = `<div class="mg-stack mg-br">${pill(map[i], '#fb7185', 'is-alert')}</div>`;
       } else if (id === 'c3_food') {
-        html = `<div class="mg-stack mg-bl mg-row">
-          ${pill('Aflatoxin', '#84cc16', '', 0)}
-          ${i >= 3 ? pill('Hydrocarbon', '#fb923c', '', 80) : ''}
-          ${i >= 3 ? pill('สีย้อมผ้า', '#f472b6', '', 160) : ''}
-          ${i >= 3 ? pill('Nitrosamine', '#fb7185', 'is-alert', 240) : ''}
+        html = `<div class="mg-stack mg-br mg-row">
+          ${i >= 2 ? pill('Aflatoxin เชื้อรา', '#84cc16', 'is-teal', 0) : ''}
+          ${i >= 3 ? pill('ปิ้งย่าง · สีย้อม · ไนโตรซามีน', '#fb923c', 'is-alert', 120) : ''}
         </div>`;
       } else if (id === 'c4_diet_avoid') {
-        const labelMap = { 1: 'ข้อ 1 · ไม่กินอาหารมีรา', 2: 'ข้อ 2 · ลดอาหารไขมัน', 3: 'ข้อ 3 · ลดดอง/เค็ม/ปิ้งย่าง', 4: 'ข้อ 4 · ไม่กินของสุก ๆ ดิบ ๆ' };
-        if (labelMap[i]) html = `<div class="mg-stack mg-br">${pill(labelMap[i], '#34d399', 'is-teal')}</div>`;
-      } else if (id === 'c4_smoke_alc') {
-        html = `<div class="mg-stack mg-br">${pill(i >= 6 ? 'ข้อ 6 · ลดแอลกอฮอล์' : 'ข้อ 5 · งดบุหรี่/ยาสูบ', '#fb7185', 'is-rose is-alert')}</div>`;
-      } else if (id === 'c5_crucifer' && i >= 1) {
+        const map = { 1: 'เลี่ยงราขึ้น → กันมะเร็งตับ', 2: 'ลดไขมันสูง', 3: 'ลดดอง·เค็ม·ปิ้งย่าง·รมควัน', 4: 'งดของสุก ๆ ดิบ ๆ' };
+        if (map[i]) html = `<div class="mg-stack mg-br">${pill(map[i], '#34d399', 'is-teal')}</div>`;
+      } else if (id === 'c5_crucifer') {
         html = `<div class="mg-stack mg-br mg-row">
-          ${pill('ข้อ 8 · ผักตระกูลกะหล่ำ', '#34d399', 'is-teal', 0)}
-          ${i >= 2 ? pill('ข้อ 9 · กากใยสูง', '#fbbf24', '', 100) : ''}
+          ${i >= 1 ? pill('ผักตระกูลกะหล่ำ', '#22c55e', 'is-teal', 0) : ''}
+          ${i >= 2 ? pill('อาหารกากใยสูง', '#a3e635', 'is-teal', 120) : ''}
+        </div>`;
+      } else if (id === 'c5_vitamins') {
+        html = `<div class="mg-stack mg-br mg-row">
+          ${i >= 3 ? pill('เบตาแคโรทีน · วิตามิน A', '#fbbf24', 'is-warm', 0) : ''}
+          ${i >= 4 ? pill('วิตามิน B สูง', '#34d399', 'is-teal', 120) : ''}
         </div>`;
       } else if (id === 'c6_types' && i >= 2) {
-        html = `<div class="mg-stack mg-bl mg-row">
+        html = `<div class="mg-stack mg-br mg-row">
           ${pill('ไม่ร้ายแรง', '#2dd4bf', 'is-teal', 0)}
-          ${pill('เนื้อร้าย = โรคมะเร็ง', '#fb7185', 'is-rose is-alert', 120)}
+          ${pill('เนื้อร้าย = มะเร็ง', '#fb7185', 'is-rose', 120)}
         </div>`;
-      } else if (id === 'c6_thanks' && i >= 9) {
-        html = `<div class="mg-closing">
-          <div class="mg-closing-title">ขอบคุณครับ</div>
-          <div class="mg-closing-sub">จบการนำเสนอ · ๑.๔ โรคมะเร็งและเนื้องอกทุกชนิด</div>
-        </div>`;
+      } else if (id === 'c6_prevent' && i >= 5) {
+        html = `<div class="mg-stack mg-br">${pill('เลี่ยงบุหรี่ · กินดี · กันแดด · ตรวจสุขภาพประจำปี', '#34d399', 'is-teal')}</div>`;
       }
-
       cineMgLayer.innerHTML = html;
     }
-
     function resetSlideTextVisuals() {
       clipSeqRunId++;
       resetLeftCamera();
@@ -6325,63 +6503,61 @@
     const QA_SPEAKERS = [
       {
         num: '01', clipIdx: 0, accent: '#c2410c',
-        title: '๑.๔ โรคมะเร็ง · ความหมาย',
+        title: 'โรคมะเร็ง · ความหมายและชนิดที่พบบ่อย',
         points: [
           'เซลล์ร่างกายมีความผิดปกติที่ DNA / สารพันธุกรรม',
-          'เซลล์เจริญเติบโตและแบ่งตัวรวดเร็วกว่าปกติ → เกิดก้อนเนื้อและเซลล์ตายเพราะขาดเลือด',
+          'เซลล์เติบโตและแบ่งตัวเร็วกว่าปกติ → เกิดก้อนเนื้อและเซลล์ตายเพราะขาดเลือดเลี้ยง',
           'พบบ่อยในไทย — หญิง: ปากมดลูก, เต้านม · ชาย: ตับ, ปอด',
         ],
       },
       {
         num: '02', clipIdx: 1, accent: '#be123c',
-        title: 'อาการ (สัญญาณอันตราย 8 ประการ)',
+        title: 'อาการ · สัญญาณอันตราย 8 ประการ',
         points: [
-          'ระยะแรกมักไม่มีอาการใดเลย',
-          '2.1 ขับถ่ายเปลี่ยน (ถ่ายดำ/ปัสสาวะเป็นเลือด) · 2.2 กลืนลำบาก/แน่นท้อง · 2.3 เสียงแหบ/ไอเรื้อรัง · 2.4 เลือด/ตกขาวผิดปกติ',
-          '2.5 แผลไม่หาย · 2.6 หูด/ไฝเปลี่ยน · 2.7 ก้อนที่เต้านม/ตัว · 2.8 หูอื้อ/เลือดกำเดาไหล',
-          'ทั่วไป: อ่อนเพลีย เบื่ออาหาร น้ำหนักลด · ลุกลาม: เจ็บปวดทุกข์ทรมาน',
+          'ระยะแรกมักไม่มีอาการเลย',
+          'ขับถ่ายเปลี่ยนไป · กลืนลำบาก/แน่นท้อง · เสียงแหบ/ไอเรื้อรัง · เลือด/ตกขาวผิดปกติ',
+          'แผลไม่หาย · หูด/ไฝเปลี่ยนไป · ก้อนที่เต้านม/ตัว · หูอื้อ/เลือดกำเดาไหล',
+          'ทั่วไป: อ่อนเพลีย เบื่ออาหาร น้ำหนักลด ทรุดโทรม · ระยะลุกลาม: เจ็บปวดทรมาน',
         ],
       },
       {
         num: '03', clipIdx: 2, accent: '#d97706',
-        title: 'สาเหตุ (ภายนอกและภายใน)',
+        title: 'สาเหตุและปัจจัยเสี่ยง',
         points: [
-          'ภายนอก: Aflatoxin (เชื้อรา), Hydrocarbon (ปิ้งย่าง), สีย้อมผ้า, Nitrosamine (ถนอมอาหาร)',
+          'ภายนอก: Aflatoxin (เชื้อรา), Hydrocarbon (ปิ้งย่าง), สีย้อมผ้า, Nitrosamine',
           'รังสีเอกซเรย์ / UV แสงแดด · ไวรัสตับอักเสบบี · HPV · พยาธิใบไม้ในตับ · บุหรี่ · แอลกอฮอล์',
-          'ภายใน (ส่วนน้อย): มะเร็งเม็ดเลือดขาวตั้งแต่กำเนิด, ภูมิคุ้มกันบกพร่อง, ขาดวิตามิน A / C',
+          'ภายใน (ส่วนน้อย): เม็ดเลือดขาวผิดปกติตั้งแต่กำเนิด, ภูมิคุ้มกันบกพร่อง, ขาดวิตามิน A / C',
         ],
       },
       {
         num: '04', clipIdx: 3, accent: '#0f766e',
-        title: 'ป้องกันโรคมะเร็ง (ข้อ 1–7)',
+        title: 'การป้องกัน · อาหารและพฤติกรรมเสี่ยง',
         points: [
-          '1 ไม่กินอาหารมีรา · 2 ลดอาหารไขมัน · 3 ลดดอง/เค็ม/ปิ้งย่าง/รมควัน/ไนเตรต-ไนไตรต์',
-          '4 ไม่กินของสุก ๆ ดิบ ๆ (ก้อยปลา/ปลาจ่อม → พยาธิใบไม้ในตับ)',
-          '5 หยุด/ลดบุหรี่ & เคี้ยวยาสูบ · 6 ลดแอลกอฮอล์ · 7 เลี่ยงแสงแดดจัดนานเกินไป',
+          'เลี่ยงอาหารมีราขึ้น · ลดอาหารไขมัน · ลดดอง/เค็ม/ปิ้งย่าง/รมควัน/ไนเตรต-ไนไตรต์',
+          'ไม่กินของสุก ๆ ดิบ ๆ (ก้อยปลา/ปลาจ่อม → พยาธิใบไม้ในตับ)',
+          'หยุด/ลดบุหรี่และยาสูบ · ลดแอลกอฮอล์ · เลี่ยงแสงแดดจัดนานเกินไป',
         ],
       },
       {
         num: '05', clipIdx: 4, accent: '#15803d',
-        title: 'ป้องกันโรคมะเร็ง (ข้อ 8–14)',
+        title: 'การป้องกัน · โภชนาการและตรวจสุขภาพ',
         points: [
-          '8 กินผักตระกูลกะหล่ำ (กะหล่ำปลี คะน้า หัวผักกาด บรอกโคลี)',
-          '9 กินกากใยสูง · 10 เบตาแคโรทีน & วิตามิน A · 11 วิตามิน B สูง',
-          '12 หญิงตรวจเต้านมทุกวัน + ตรวจปากมดลูกปีละ 1 ครั้ง',
-          '13 ควบคุมน้ำหนัก · 14 ออกกำลังกาย & ลดอาหารพลังงานสูง',
+          'กินผักตระกูลกะหล่ำ (กะหล่ำปลี คะน้า หัวผักกาด บรอกโคลี) และอาหารกากใยสูง',
+          'กินผักผลไม้สีเขียว-เหลือง (เบตาแคโรทีน & วิตามิน A) และวิตามิน B สูง',
+          'หญิงตรวจเต้านมทุกวัน + ตรวจปากมดลูกปีละครั้ง · คุมน้ำหนัก & ออกกำลังกาย',
         ],
       },
       {
         num: '06', clipIdx: 5, accent: '#475569',
-        title: 'เนื้องอก (ความหมาย · ป้องกัน)',
+        title: 'เนื้องอก · อาการ สาเหตุ และป้องกัน',
         points: [
           'ก้อนเนื้อผิดปกติ มี 2 ชนิด: ไม่ร้ายแรง และเนื้อร้าย (มะเร็ง)',
           'อาการ: มีก้อนเนื้อ คลำแข็งกว่าปกติ หรือรู้สึกเจ็บ',
           'สาเหตุอาจมาจาก: สารเคมีเรื้อรัง อาหาร/ยา พันธุกรรม รังสี อักเสบ/ติดเชื้อ ความเครียด',
-          'ป้องกัน 4 ข้อ: เลี่ยงบุหรี่ · กินดีคุมน้ำหนักออกกำลัง · กันแดด · ตรวจสุขภาพปีละ 1 ครั้ง',
+          'ป้องกัน: เลี่ยงบุหรี่ · กินดีคุมน้ำหนักออกกำลัง · กันแดด · ตรวจสุขภาพประจำปี',
         ],
       },
     ];
-
     const QA_GLOSSARY = [
       { term: 'โรคมะเร็ง', def: 'กลุ่มโรคที่เซลล์ผิดปกติที่ดีเอ็นเอ ทำให้แบ่งตัวรวดเร็วกว่าปกติ เกิดก้อนเนื้อผิดปกติและลุกลามได้' },
       { term: 'เนื้องอก (2 ชนิด)', def: 'ก้อนเนื้อผิดปกติจากการแบ่งเซลล์ แบ่งเป็นชนิดไม่ร้ายแรง กับชนิดเนื้อร้าย (โรคมะเร็ง)' },
