@@ -33,15 +33,37 @@
       --half-d: calc(var(--bd) / 2);
 
       /* Cap tile size (for Thai combining vowel ิ) */
-      --cw: clamp(28px, 3.8vw, 52px);
-      --ch: clamp(16px, 2vw, 26px);
-      --cd: clamp(16px, 2.2vw, 30px);
+      --cw: clamp(30px, 4.1vw, 56px);
+      --ch: clamp(20px, 2.5vw, 31px);
+      --cd: clamp(18px, 2.4vw, 32px);
       --half-cd: calc(var(--cd) / 2);
 
       --ease-snap: cubic-bezier(0.22, 1.18, 0.36, 1);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --font-display: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
       --font-body: 'IBM Plex Sans Thai', 'Anuphan', sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --bw: clamp(19px, 5.5vw, 34px);
+        --bh: clamp(23px, 6.2vw, 38px);
+        --bd: clamp(12px, 3.3vw, 18px);
+        --cw: clamp(18px, 4.9vw, 29px);
+        --ch: clamp(13px, 3.6vw, 20px);
+        --cd: clamp(12px, 3.1vw, 18px);
+      }
+      .glyph {
+        font-size: clamp(13px, 3.8vw, 21px) !important;
+      }
+      .stud {
+        width: clamp(5px, 1.4vw, 9px) !important;
+        height: clamp(5px, 1.4vw, 9px) !important;
+      }
+      .block-slot.is-cap .stud {
+        width: clamp(5px, 1.3vw, 8px) !important;
+        height: clamp(5px, 1.3vw, 8px) !important;
+      }
     }
 
     *,
@@ -324,8 +346,13 @@
 
     /* Tiny engraved subtle corner LEGO index dot when scattered (fades out once assembled!) */
     .block-slot.is-cap .glyph-sara-i {
-      width: 72%;
-      height: 76%;
+      width: 78%;
+      height: 82%;
+      display: block;
+    }
+    .block-slot.is-cap .glyph-cap-mark {
+      width: 82%;
+      height: 88%;
       display: block;
     }
 
@@ -3148,7 +3175,7 @@
     }
       /* Support composed Thai vowel blocks (นื้ / ทุ) & animated vector cinema scenes */
     .face-front .glyph.glyph-tight { font-size: calc(var(--bw) * 0.44); letter-spacing: -0.02em; }
-    .glyph-maitaikhu { width: 58%; height: 82%; display: block; }
+    .glyph-maitaikhu { width: 78%; height: 88%; display: block; }
     .ktv-scene .scene-svg {
       position: absolute;
       inset: 0;
@@ -4037,20 +4064,24 @@
        ===================================================================== */
     const CONFIG = {
       topLabel: 'สุขศึกษา · โรคมะเร็งและเนื้องอกทุกชนิด',
-      // บล็อกไม้ 3 มิติ: "โรค มะเร็ง" / "และ เนื้องอก ทุกชนิด"
+      // บล็อกไม้ 3 มิติ: แยกทุกพยัญชนะ สระ และวรรณยุกต์เป็นบล็อกเดี่ยว!
+      // "โรค มะเร็ง" / "และ เนื้องอก ทุกชนิด"
       rows: [
         {
           chars: ['โ', 'ร', 'ค', 'ม', 'ะ', 'เ', 'ร', 'ง'],
           wordBreaksAfter: [2],
           caps: [
-            { targetIndex: 6, type: 'maitaikhu' }, // เร็
+            { targetIndex: 6, type: 'maitaikhu', pos: 'top', tier: 0 }, // ็ บน ร (เร็)
           ],
         },
         {
-          chars: ['แ', 'ล', 'ะ', 'เ', 'นื้', 'อ', 'ง', 'อ', 'ก', 'ทุ', 'ก', 'ช', 'น', 'ด'],
+          chars: ['แ', 'ล', 'ะ', 'เ', 'น', 'อ', 'ง', 'อ', 'ก', 'ท', 'ก', 'ช', 'น', 'ด'],
           wordBreaksAfter: [2, 8],
           caps: [
-            { targetIndex: 12, type: 'sara-i' }, // นิ
+            { targetIndex: 4, type: 'sara-uee', pos: 'top', tier: 0 }, // ื บน น
+            { targetIndex: 4, type: 'mai-tho',  pos: 'top', tier: 1 }, // ้ ซ้อนบน ื (นื้)
+            { targetIndex: 9, type: 'sara-u',   pos: 'bottom', tier: 0 }, // ุ ใต้ ท (ทุ)
+            { targetIndex: 12, type: 'sara-i',  pos: 'top', tier: 0 }, // ิ บน น (นิ)
           ],
         },
       ],
@@ -4134,26 +4165,53 @@
     const _topLabelEl = document.getElementById('top-label');
     if (_topLabelEl) _topLabelEl.textContent = CONFIG.topLabel;
 
-    const MAITAIKHU_SVG = `
-      <svg class="glyph-maitaikhu" viewBox="0 0 40 28" aria-hidden="true">
-        <path d="M9 21 C7 11, 16 6, 23 11 C27 14, 24 20, 18 20 C14 20, 14 14, 20 11 C26 8, 32 10, 31 19"
-          fill="none" stroke="#3d2412" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    `;
-
-    const SARA_I_SVG = `
-      <svg class="glyph-sara-i" viewBox="0 0 48 24" aria-hidden="true">
-        <path
-          d="M 8 18 C 8 6.5, 31 5, 40 13.5 C 40 16.5, 37.5 18, 33 18 Z"
-          fill="none"
-          stroke="#3d2412"
-          stroke-width="3.9"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <line x1="7.5" y1="18" x2="38.5" y2="18" stroke="#3d2412" stroke-width="3.9" stroke-linecap="round" />
-      </svg>
-    `;
+    const CAP_SVGS = {
+      // ไม้ไต่คู้ (็): ห่วงกลมซ้าย-ล่าง โค้งบนคล้ายเลข ๘ แล้วตวัดปลายขึ้นขวา
+      'maitaikhu': `
+        <svg class="glyph-maitaikhu" viewBox="0 0 48 28" aria-hidden="true">
+          <circle cx="14.5" cy="18.5" r="4.2" fill="none" stroke="#3d2412" stroke-width="3.6" />
+          <path d="M18.5 18.2 C20 8.5, 29.5 6, 33 13 C34.5 16, 36.2 12.5, 37 5.5"
+            fill="none" stroke="#3d2412" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 16 C12 9.5, 19.5 6.5, 25 8.5"
+            fill="none" stroke="#3d2412" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`,
+      // สระอิ (ิ)
+      'sara-i': `
+        <svg class="glyph-sara-i" viewBox="0 0 48 24" aria-hidden="true">
+          <path d="M 8 18 C 8 6.5, 31 5, 40 13.5 C 40 16.5, 37.5 18, 33 18 Z"
+            fill="none" stroke="#3d2412" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="7.5" y1="18" x2="38.5" y2="18" stroke="#3d2412" stroke-width="3.9" stroke-linecap="round" />
+        </svg>`,
+      // สระอือ (ื): สระอิ + ขีดตั้ง 2 ขีดทางขวา
+      'sara-uee': `
+        <svg class="glyph-cap-mark" viewBox="0 0 48 26" aria-hidden="true">
+          <path d="M 7 21 C 7 10.5, 31 9, 41 16.5 C 41 19.2, 38.5 21, 34 21 Z"
+            fill="none" stroke="#3d2412" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="6.5" y1="21" x2="40" y2="21" stroke="#3d2412" stroke-width="3.7" stroke-linecap="round" />
+          <line x1="30.5" y1="11.5" x2="30.5" y2="3.5" stroke="#3d2412" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="38.5" y1="13" x2="38.5" y2="3.5" stroke="#3d2412" stroke-width="3.5" stroke-linecap="round" />
+        </svg>`,
+      // ไม้โท (้): ห่วงเล็กซ้าย โค้งหยักแบบ ้ แล้วสะบัดขึ้นขวา
+      'mai-tho': `
+        <svg class="glyph-cap-mark" viewBox="0 0 48 28" aria-hidden="true">
+          <circle cx="15.5" cy="18.5" r="3.6" fill="none" stroke="#3d2412" stroke-width="3.4" />
+          <path d="M19 18.2 C21.5 17.8, 22.5 12, 18.5 10.5 C15 9.2, 14 12.2, 17 12.8 C23.5 14, 28.5 8, 35 12.5 C36.8 13.8, 37.8 9.2, 38.2 5"
+            fill="none" stroke="#3d2412" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+      // สระอุ (ุ): หัวกลมบน + ขีดลงล่าง
+      'sara-u': `
+        <svg class="glyph-cap-mark" viewBox="0 0 48 26" aria-hidden="true">
+          <circle cx="24" cy="8.2" r="4.3" fill="none" stroke="#3d2412" stroke-width="3.6" />
+          <line x1="28.2" y1="9" x2="28.2" y2="22" stroke="#3d2412" stroke-width="4" stroke-linecap="round" />
+        </svg>`,
+    };
+    const CAP_CHAR_MAP = {
+      'maitaikhu': '็',
+      'sara-i': 'ิ',
+      'sara-uee': 'ื',
+      'mai-tho': '้',
+      'sara-u': 'ุ',
+    };
 
     // Ordered assembly list: each entry becomes a real 3D wooden LEGO block
     const blocks = [];
@@ -4170,22 +4228,27 @@
           wood: (rIdx * 3 + cIdx) % 4,
           order: globalOrder++,
         });
-        // If a Thai combining vowel cap belongs on this consonant, queue it immediately after!
+        // If Thai combining vowel/tone caps belong on this consonant, queue them in tier order!
         if (row.caps) {
-          row.caps.forEach((cap) => {
-            if (cap.targetIndex === cIdx) {
+          row.caps
+            .filter((cap) => cap.targetIndex === cIdx)
+            .sort((a, b) => (a.tier || 0) - (b.tier || 0))
+            .forEach((cap) => {
+              const tier = cap.tier || 0;
+              const capId = tier > 0 ? `cap-${rIdx}-${cIdx}-t${tier}` : `cap-${rIdx}-${cIdx}`;
               blocks.push({
-                id: `cap-${rIdx}-${cIdx}`,
+                id: capId,
                 kind: 'cap',
                 row: rIdx,
                 col: cIdx,
-                char: cap.type === 'maitaikhu' ? '็' : 'ิ',
+                char: CAP_CHAR_MAP[cap.type] || 'ิ',
                 capType: cap.type,
+                capPos: cap.pos || 'top',
+                capTier: tier,
                 wood: 'cap',
                 order: globalOrder++,
               });
-            }
-          });
+            });
         }
       });
     });
@@ -4212,7 +4275,10 @@
       'b-1-9': { x: 0.17, y: 0.02, rz: 5, rx: 2, ry: -5, z: 14 },
       'b-1-12': { x: 0.31, y: -0.02, rz: -6, rx: -3, ry: 4, z: 12 },
       'b-1-11': { x: 0.43, y: 0.04, rz: 8, rx: 2, ry: -4, z: 10 },
-      'cap-1-12': { x: -0.02, y: -0.13, rz: 13, rx: -4, ry: -7, z: 24 },
+      'cap-1-12': { x: -0.02, y: -0.14, rz: 13, rx: -4, ry: -7, z: 24 },
+      'cap-1-4': { x: -0.16, y: -0.15, rz: -11, rx: 3, ry: 5, z: 20 },
+      'cap-1-4-t1': { x: 0.25, y: -0.14, rz: 10, rx: -3, ry: 6, z: 24 },
+      'cap-1-9': { x: -0.26, y: 0.11, rz: -9, rx: 3, ry: -4, z: 20 },
 
       'b-1-1': { x: -0.36, y: 0.24, rz: -6, rx: 2, ry: -4, z: 12 },
       'b-1-3': { x: -0.24, y: 0.27, rz: 5, rx: -3, ry: 5, z: 10 },
@@ -4240,7 +4306,7 @@
         : '<span class="stud"></span><span class="stud"></span>';
 
       const glyphHtml = b.kind === 'cap'
-        ? (b.capType === 'maitaikhu' ? MAITAIKHU_SVG : SARA_I_SVG)
+        ? (CAP_SVGS[b.capType] || CAP_SVGS['sara-i'])
         : `<span class="glyph${b.char.length > 1 ? ' glyph-tight' : ''}">${b.char}</span>`;
 
       slot.innerHTML = `
@@ -4296,9 +4362,9 @@
       const safeH = Math.min(vh * 0.68, 580);
 
       // Assembled seam gap (tight wooden LEGO click!)
-      const gap = Math.max(2, bw * 0.045);
-      const wordGap = Math.max(10, bw * 0.24);
-      const rowGap = Math.max(30, bh * 0.62); // generous headroom so ิ cap sits cleanly!
+      const gap = vw <= 600 ? Math.max(1.5, bw * 0.05) : Math.max(2, bw * 0.045);
+      const wordGap = vw <= 600 ? Math.max(5, bw * 0.24) : Math.max(10, bw * 0.24);
+      const rowGap = vw <= 600 ? Math.max(38, ch * 2 + 14) : Math.max(54, ch * 2 + 22); // generous headroom for 2-tier Thai vowel+tone stack (นื้)!
 
       // Center vertically slightly above controls
       const totalH = bh * 2 + rowGap;
@@ -4347,11 +4413,16 @@
             rz: 0,
           };
         } else {
-          // Thin wooden ิ cap tile snaps cleanly RIGHT on top of its consonant block!
+          // Thin wooden Thai vowel/tone cap tiles snap cleanly above or below their consonant!
+          const tier = b.capTier || 0;
+          const capGap = 3;
+          const yOff = (b.capPos === 'bottom')
+            ? (bh / 2 + ch / 2 + capGap + tier * (ch + capGap))
+            : -(bh / 2 + ch / 2 + capGap + tier * (ch + capGap));
           b.target = {
-            x: target.x + bw * 0.04,
-            y: target.y - bh / 2 - ch / 2 - 3,
-            z: 2,
+            x: target.x + (b.capPos === 'bottom' ? 0 : bw * 0.03),
+            y: target.y + yOff,
+            z: 2 + tier * 2,
             rx: 0,
             ry: 0,
             rz: 0,
@@ -4443,7 +4514,7 @@
         if (b.id === 'b-1-9') cursorDelay += 320; // pause before "ทุกชนิด"
 
         const delay = cursorDelay;
-        cursorDelay += b.kind === 'cap' ? 310 : 268;
+        cursorDelay += b.kind === 'cap' ? 280 : 242;
 
         // Phase 1: Lift block gently off table into the air
         const liftPos = {
