@@ -4124,10 +4124,10 @@
         };
       });
 
-      // Timeline (ms): calm, deliberate slow sweep (~8.1s total) so viewers savor every letter flowing with the hand
-      const T_ENTER = 900;        // hand rises gracefully in from right edge
-      const T_SWEEP = 6200;       // continuous slow, smooth push right -> left
-      const T_EXIT  = 1000;       // natural unhurried follow-through off left edge
+      // Timeline (ms): snappy, natural sweep (~3.8s total)
+      const T_ENTER = 480;        // hand enters cleanly from right edge
+      const T_SWEEP = 2800;       // brisk smooth push right -> left
+      const T_EXIT  = 520;        // clean follow-through off left edge
       const T_TOTAL = T_ENTER + T_SWEEP + T_EXIT;
 
       const xOffRight = vw + 80;
